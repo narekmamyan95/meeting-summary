@@ -1,0 +1,65 @@
+:root {
+  --color-text: #0a0527;
+  --color-muted: #5e5b73;
+  --color-placeholder: #6b6980;
+  --color-bg: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-primary: #2264dc;
+  --color-primary-hover: #588ae5;
+  --color-primary-active: #4079e1;
+  --color-primary-soft: #e6eefc;
+  --color-primary-strong: #1a4fb0;
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+  --color-error-text: #7a1a12;
+  --color-border: rgba(10, 5, 39, 0.14);
+  --color-input-border: #c9c8d2;
+  --color-disabled-bg: #ececec;
+  --radius-button: 4px;
+  --radius-field: 12px;
+  --radius-card: 20px;
+  --shadow-card: 0 30px 70px rgba(10, 5, 39, 0.09);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 14px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

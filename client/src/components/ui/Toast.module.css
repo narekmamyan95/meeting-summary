@@ -1,0 +1,23 @@
+.region {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  left: 16px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .region {
+    bottom: 96px;
+  }
+}

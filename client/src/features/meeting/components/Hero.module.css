@@ -1,0 +1,45 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.icon {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  stroke: var(--color-primary);
+}
+
+.lines {
+  stroke: var(--color-text);
+}
+
+.title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.title span {
+  color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,34 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.submit {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .keys {
+    display: none;
+  }
+}
