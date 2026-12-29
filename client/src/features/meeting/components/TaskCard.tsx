@@ -1,10 +1,10 @@
 import type { Task } from '@meeting/shared';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
-import { CheckIcon, PencilIcon } from '../../../components/ui/Icons';
+import { CheckIcon, ChevronDownIcon, PencilIcon } from '../../../components/ui/Icons';
 import { useOverflow } from '../hooks/useOverflow';
 import type { TaskGroup } from '../model/groupTasks';
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import styles from './TaskCard.module.css';
 import { TaskEditForm } from './TaskEditForm';
 
@@ -28,13 +28,30 @@ export function TaskCard(props: Props) {
   // Карандаш в шапке: одну задачу открывает сразу, из нескольких даёт выбрать
   const [picking, setPicking] = useState(false);
   const single = tasks.length === 1 ? tasks[0] : undefined;
-  const { ref, overflowing } = useOverflow<HTMLUListElement>(COLLAPSED_HEIGHT);
+  const { ref, height, overflowing } = useOverflow<HTMLUListElement>(COLLAPSED_HEIGHT);
+  const bodyId = useId();
+  const cardRef = useRef<HTMLElement>(null);
   // при правке карточка раскрывается сама, чтобы форму не обрезало
   const editing = picking || tasks.some((task) => task.id === editingId);
   const open = expanded || editing;
+  const bodyHeight = open || !overflowing ? Math.max(height, COLLAPSED_HEIGHT) : COLLAPSED_HEIGHT;
+
+  const toggle = () => {
+    // после сворачивания длинной карточки кнопка уезжает вверх: возвращаем карточку в кадр
+    if (expanded) {
+      const top = cardRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) cardRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    onToggle();
+  };
 
   return (
-    <Card as="article" variant={assignee ? 'flat' : 'outlined'}>
+    <Card
+      ref={cardRef}
+      as="article"
+      variant={assignee ? 'flat' : 'outlined'}
+      className={assignee ? undefined : styles.common}
+    >
       <div className={styles.person}>
         {assignee && (
           <span
@@ -67,8 +84,9 @@ export function TaskCard(props: Props) {
       </div>
 
       <div
+        id={bodyId}
         className={`${styles.body} ${!open && overflowing ? styles.faded : ''}`}
-        style={open ? { minHeight: COLLAPSED_HEIGHT } : { height: COLLAPSED_HEIGHT }}
+        style={{ height: bodyHeight }}
       >
         <ul ref={ref} className={styles.list}>
           {tasks.map((task) => (
@@ -108,8 +126,11 @@ export function TaskCard(props: Props) {
       {/* место под кнопку есть всегда, иначе карточки будут разной высоты */}
       <div className={styles.footer}>
         {overflowing && !editing && (
-          <Button variant="link" aria-expanded={expanded} onClick={onToggle}>
-            {expanded ? 'Свернуть' : single ? 'Показать полностью' : `Все задачи · ${tasks.length}`}
+          <Button variant="link" aria-expanded={expanded} aria-controls={bodyId} onClick={toggle}>
+            {expanded ? 'Свернуть' : 'Показать полностью'}
+            <span className={`${styles.chevron} ${expanded ? styles.up : ''}`}>
+              <ChevronDownIcon />
+            </span>
           </Button>
         )}
       </div>

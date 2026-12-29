@@ -1,21 +1,24 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-/** Следит, помещается ли содержимое элемента в заданную высоту. */
+/**
+ * Следит за высотой содержимого: помещается ли оно в maxHeight
+ * и до какой высоты раскрывать блок, чтобы анимация шла в пикселях.
+ */
 export function useOverflow<T extends HTMLElement>(maxHeight: number) {
   const ref = useRef<T>(null);
-  const [overflowing, setOverflowing] = useState(false);
+  const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
 
-    const measure = () => setOverflowing(element.offsetHeight > maxHeight);
+    const measure = () => setHeight(element.offsetHeight);
     measure();
     // высота меняется при изменении ширины окна, загрузке шрифта и правке задач
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [maxHeight]);
+  }, []);
 
-  return { ref, overflowing };
+  return { ref, height, overflowing: height > maxHeight };
 }
