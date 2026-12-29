@@ -1,5 +1,6 @@
 import type { SummaryResponse } from '@meeting/shared';
 import { useEffect, useState } from 'react';
+import { texts } from '@/texts';
 import { formatText } from '../export/formatText';
 
 export function useExport(result: SummaryResponse) {
@@ -15,9 +16,9 @@ export function useExport(result: SummaryResponse) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(formatText(result));
-      setNotice({ message: 'Итоги скопированы. Вставьте их в чат команды.', copied: true });
+      setNotice({ message: texts.export.copiedNotice, copied: true });
     } catch {
-      setNotice({ message: 'Не удалось скопировать. Выделите текст вручную.', copied: false });
+      setNotice({ message: texts.export.copyFailed, copied: false });
     }
   };
 
@@ -28,7 +29,7 @@ export function useExport(result: SummaryResponse) {
       const module = await import('../export/downloadPdf');
       await module.downloadPdf(result);
     } catch {
-      setNotice({ message: 'Не удалось создать PDF. Попробуйте ещё раз.', copied: false });
+      setNotice({ message: texts.export.pdfFailed, copied: false });
     } finally {
       setPreparingPdf(false);
     }

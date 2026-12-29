@@ -1,6 +1,6 @@
 import styles from './Avatar.module.css';
 
-const COLORS = ['#e6eefc', '#f0e6fc', '#e3f5ec', '#fdf0dc'];
+const PALETTE_SIZE = 4;
 
 interface Props {
   name: string;
@@ -12,7 +12,7 @@ export function Avatar({ name, colorIndex = 0 }: Props) {
     <span
       aria-hidden="true"
       className={styles.avatar}
-      style={{ background: COLORS[colorIndex % COLORS.length] }}
+      style={{ background: `var(--color-avatar-${(colorIndex % PALETTE_SIZE) + 1})` }}
     >
       {name.charAt(0).toUpperCase()}
     </span>

@@ -1,6 +1,7 @@
 import type { Task } from '@meeting/shared';
-import { Button } from '@/components/ui/Button';
 import { CheckIcon, PencilIcon } from '@/components/ui/Icons';
+import { IconButton } from '@/components/ui/IconButton';
+import { texts } from '@/texts';
 
 interface Props {
   name: string;
@@ -15,26 +16,22 @@ export function EditButton({ name, tasks, picking, onEditTask, onTogglePicking }
 
   if (tasks.length === 1 && only) {
     return (
-      <Button
-        variant="icon"
-        title="Изменить"
-        aria-label={`Изменить задачу: ${only.title}`}
+      <IconButton
+        label={texts.card.editTask(only.title)}
+        tooltip={texts.card.edit}
+        icon={<PencilIcon />}
         onClick={() => onEditTask(only.id)}
-      >
-        <PencilIcon />
-      </Button>
+      />
     );
   }
 
   return (
-    <Button
-      variant="icon"
-      title={picking ? 'Готово' : 'Изменить'}
-      aria-label={`Изменить задачи: ${name}`}
+    <IconButton
+      label={texts.card.editTasks(name)}
+      tooltip={picking ? texts.card.done : texts.card.edit}
+      icon={picking ? <CheckIcon /> : <PencilIcon />}
       aria-pressed={picking}
       onClick={onTogglePicking}
-    >
-      {picking ? <CheckIcon /> : <PencilIcon />}
-    </Button>
+    />
   );
 }

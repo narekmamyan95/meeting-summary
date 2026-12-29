@@ -2,6 +2,7 @@ import type { Task } from '@meeting/shared';
 import type { ReactNode } from 'react';
 import { CalendarIcon } from '@/components/ui/Icons';
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden';
+import { texts } from '@/texts';
 import styles from './TaskRow.module.css';
 
 export function TaskListItem({ children }: { children: ReactNode }) {
@@ -24,7 +25,7 @@ export function TaskRow({ task, action }: Props) {
         {task.deadline && (
           <p className={styles.deadline}>
             <CalendarIcon />
-            <VisuallyHidden>Срок: </VisuallyHidden>
+            <VisuallyHidden>{texts.card.deadline}</VisuallyHidden>
             {task.deadline}
           </p>
         )}

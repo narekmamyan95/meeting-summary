@@ -56,13 +56,15 @@ client/src/
   app/App.tsx               выбор экрана
   api/summaryApi.ts         запрос к серверу
   hooks/useOverflow.ts      общие хуки, не привязанные к фиче
-  styles/global.css         цвета, размеры, шрифт
+  styles/global.css         все цвета, размеры шрифта, скругления, тени и скорость анимаций
+  texts/ru.ts               все тексты интерфейса, копии и PDF
+  utils/cx.ts               сборка className из условий
   components/ui/            переиспользуемые компоненты без бизнес-логики
     Button/
       Button.tsx
       Button.module.css
       index.ts              публичный вход компонента
-    Avatar/ Card/ ErrorBanner/ Header/ Icons/ Spinner/ TextArea/ Toast/ VisuallyHidden/
+    Avatar/ Card/ ErrorBanner/ Header/ IconButton/ Icons/ Spinner/ TextArea/ Toast/ VisuallyHidden/
   features/meeting/         всё про итоги встречи
     index.ts                публичный вход фичи: InputScreen, ResultScreen, useSummary
     components/             у каждого компонента своя папка: код, стили, константы
@@ -85,6 +87,10 @@ client/src/
 - **Фича закрыта.** Снаружи её импортируют только через `@/features/meeting`;
   обход запрещён правилом ESLint `no-restricted-imports`.
 - **Импорты:** между слоями — через алиас `@/` (корень `src`), внутри фичи — относительные.
+- **Все тексты — в `texts/ru.ts`.** Одинаковые надписи на экране, в копии и в PDF берутся из одного места; второй язык — это ещё один такой файл.
+  Сообщения об ошибках сервера лежат в `shared/src/errors.ts`, потому что их видят и клиент, и сервер.
+- **В стилях нет «голых» значений:** цвета, шрифты, скругления и анимации — переменные из `global.css`.
+- **`components/ui` получает тексты через props**, поэтому остаётся независимым от приложения.
 - **Все SVG — в одном файле** `components/ui/Icons/Icons.tsx`, компоненты только импортируют иконки.
 - **Комментарии** — только там, где без них непонятно, *почему* код такой, и только на английском.
 - **Тесты лежат рядом с кодом**: `groupTasks.ts` и `groupTasks.test.ts`.

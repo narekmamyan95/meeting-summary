@@ -1,10 +1,12 @@
 import type { Task } from '@meeting/shared';
 import { useId, useRef, useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { IconButton } from '@/components/ui/IconButton';
 import { PencilIcon } from '@/components/ui/Icons';
 import { useOverflow } from '@/hooks/useOverflow';
+import { texts } from '@/texts';
+import { cx } from '@/utils/cx';
 import type { TaskGroup } from '../../model/groupTasks';
 import { TaskEditForm } from '../TaskEditForm';
 import { TaskListItem, TaskRow } from '../TaskRow';
@@ -70,18 +72,15 @@ export function TaskCard(props: Props) {
       }}
       as="article"
       variant={assignee ? 'flat' : 'outlined'}
-      className={`${assignee ? '' : styles.common} ${drag.isDragging ? styles.lifted : ''}`}
+      className={cx(!assignee && styles.common, drag.isDragging && styles.lifted)}
       style={drag.style}
     >
-      <div
-        className={`${styles.person} ${editing ? '' : styles.draggable}`}
-        {...drag.pointerListeners}
-      >
+      <div className={cx(styles.person, !editing && styles.draggable)} {...drag.pointerListeners}>
         {assignee && <Avatar name={assignee} colorIndex={colorIndex} />}
         <h3 className={styles.name} title={assignee ?? undefined}>
           {name}
         </h3>
-        <span className={styles.count} aria-label={`задач: ${tasks.length}`}>
+        <span className={styles.count} aria-label={texts.card.taskCount(tasks.length)}>
           {tasks.length}
         </span>
         <DragHandle
@@ -102,7 +101,7 @@ export function TaskCard(props: Props) {
 
       <div
         id={bodyId}
-        className={`${styles.body} ${!open && overflowing ? styles.faded : ''}`}
+        className={cx(styles.body, !open && overflowing && styles.faded)}
         style={{ height: bodyHeight }}
       >
         <ul ref={listRef} className={styles.list}>
@@ -117,14 +116,12 @@ export function TaskCard(props: Props) {
                 task={task}
                 action={
                   picking && (
-                    <Button
-                      variant="icon"
-                      title="Изменить"
-                      aria-label={`Изменить задачу: ${task.title}`}
+                    <IconButton
+                      label={texts.card.editTask(task.title)}
+                      tooltip={texts.card.edit}
+                      icon={<PencilIcon />}
                       onClick={() => onEdit(task.id)}
-                    >
-                      <PencilIcon />
-                    </Button>
+                    />
                   )
                 }
               />

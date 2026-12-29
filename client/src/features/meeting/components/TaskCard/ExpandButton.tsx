@@ -1,5 +1,7 @@
 import { Button } from '@/components/ui/Button';
 import { ChevronDownIcon } from '@/components/ui/Icons';
+import { texts } from '@/texts';
+import { cx } from '@/utils/cx';
 import styles from './ExpandButton.module.css';
 
 interface Props {
@@ -11,8 +13,8 @@ interface Props {
 export function ExpandButton({ expanded, controls, onClick }: Props) {
   return (
     <Button variant="link" aria-expanded={expanded} aria-controls={controls} onClick={onClick}>
-      {expanded ? 'Свернуть' : 'Показать полностью'}
-      <span className={`${styles.chevron} ${expanded ? styles.up : ''}`}>
+      {expanded ? texts.card.collapse : texts.card.expand}
+      <span className={cx(styles.chevron, expanded && styles.up)}>
         <ChevronDownIcon />
       </span>
     </Button>

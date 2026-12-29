@@ -4,6 +4,7 @@ import cyrillic400 from '@fontsource/wix-madefor-display/files/wix-madefor-displ
 import cyrillic700 from '@fontsource/wix-madefor-display/files/wix-madefor-display-cyrillic-700-normal.woff?url';
 import latin400 from '@fontsource/wix-madefor-display/files/wix-madefor-display-latin-400-normal.woff?url';
 import latin700 from '@fontsource/wix-madefor-display/files/wix-madefor-display-latin-700-normal.woff?url';
+import { texts } from '@/texts';
 import { formatTaskMeta } from './formatText';
 
 // fontsource splits the font by script: digits and Latin letters live in the latin subset
@@ -27,19 +28,22 @@ const styles = StyleSheet.create({
 
 export function SummaryPdf({ summary, tasks }: SummaryResponse) {
   return (
-    <Document title="Итоги встречи">
+    <Document title={texts.app.name}>
       <Page size="A4" style={styles.page}>
-        <Text style={styles.h1}>Итоги встречи</Text>
-        <Text style={styles.h2}>Краткое резюме</Text>
+        <Text style={styles.h1}>{texts.app.name}</Text>
+        <Text style={styles.h2}>{texts.result.summary}</Text>
         <Text style={styles.summary}>{summary}</Text>
-        <Text style={styles.h2}>Задачи</Text>
-        {tasks.length === 0 && <Text>На этой встрече задачи не обсуждали</Text>}
-        {tasks.map((task) => (
-          <View key={task.id} style={styles.task} wrap={false}>
-            <Text>{task.title}</Text>
-            {formatTaskMeta(task) !== '' && <Text style={styles.meta}>{formatTaskMeta(task)}</Text>}
-          </View>
-        ))}
+        <Text style={styles.h2}>{texts.result.tasks}</Text>
+        {tasks.length === 0 && <Text>{texts.result.noTasks}</Text>}
+        {tasks.map((task) => {
+          const meta = formatTaskMeta(task);
+          return (
+            <View key={task.id} style={styles.task} wrap={false}>
+              <Text>{task.title}</Text>
+              {meta && <Text style={styles.meta}>{meta}</Text>}
+            </View>
+          );
+        })}
       </Page>
     </Document>
   );

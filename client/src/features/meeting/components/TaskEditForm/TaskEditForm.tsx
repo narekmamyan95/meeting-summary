@@ -1,6 +1,7 @@
 import type { Task } from '@meeting/shared';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
+import { texts } from '@/texts';
 import styles from './TaskEditForm.module.css';
 
 interface Props {
@@ -10,9 +11,9 @@ interface Props {
 }
 
 const FIELDS = [
-  { name: 'title', label: 'Задача' },
-  { name: 'assignee', label: 'Ответственный' },
-  { name: 'deadline', label: 'Срок' },
+  { name: 'title', label: texts.editForm.title },
+  { name: 'assignee', label: texts.editForm.assignee },
+  { name: 'deadline', label: texts.editForm.deadline },
 ] as const;
 
 export function TaskEditForm({ task, onSave, onCancel }: Props) {
@@ -54,9 +55,9 @@ export function TaskEditForm({ task, onSave, onCancel }: Props) {
         </label>
       ))}
       <div className={styles.actions}>
-        <Button type="submit">Сохранить</Button>
+        <Button type="submit">{texts.editForm.save}</Button>
         <Button variant="secondary" onClick={onCancel}>
-          Отмена
+          {texts.editForm.cancel}
         </Button>
       </div>
     </form>

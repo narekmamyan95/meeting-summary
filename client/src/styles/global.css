@@ -20,6 +20,31 @@
   --radius-field: 12px;
   --radius-card: 20px;
   --shadow-card: 0 30px 70px rgba(10, 5, 39, 0.09);
+  --shadow-lifted: 0 18px 44px rgba(10, 5, 39, 0.18);
+
+  --color-on-primary: #ffffff;
+  --color-divider: rgba(10, 5, 39, 0.08);
+  --color-badge: rgba(10, 5, 39, 0.06);
+  --color-header-bg: rgba(255, 255, 255, 0.78);
+  --color-avatar-1: #e6eefc;
+  --color-avatar-2: #f0e6fc;
+  --color-avatar-3: #e3f5ec;
+  --color-avatar-4: #fdf0dc;
+
+  --radius-pill: 999px;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-touch: 16px;
+  --text-lg: 17px;
+  --text-xl: 24px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-fade: 200ms;
+  --duration-expand: 320ms;
 }
 
 *,

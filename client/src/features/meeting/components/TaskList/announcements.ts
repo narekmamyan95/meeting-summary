@@ -1,19 +1,17 @@
 import type { Announcements, ScreenReaderInstructions } from '@dnd-kit/core';
+import { texts } from '@/texts';
 
 const nameOf = (data: unknown) => (data as { name?: string } | undefined)?.name ?? '';
+const { picked, over, dropped, cancelled, instructions } = texts.dragAndDrop;
 
 export const announcements: Announcements = {
-  onDragStart: ({ active }) => `Карточка «${nameOf(active.data.current)}» взята.`,
-  onDragOver: ({ active, over }) =>
-    over && over.id !== active.id
-      ? `Карточка «${nameOf(active.data.current)}» на месте карточки «${nameOf(over.data.current)}».`
+  onDragStart: ({ active }) => picked(nameOf(active.data.current)),
+  onDragOver: ({ active, over: target }) =>
+    target && target.id !== active.id
+      ? over(nameOf(active.data.current), nameOf(target.data.current))
       : undefined,
-  onDragEnd: ({ active }) => `Карточка «${nameOf(active.data.current)}» перемещена.`,
-  onDragCancel: ({ active }) =>
-    `Перемещение отменено, «${nameOf(active.data.current)}» на прежнем месте.`,
+  onDragEnd: ({ active }) => dropped(nameOf(active.data.current)),
+  onDragCancel: ({ active }) => cancelled(nameOf(active.data.current)),
 };
 
-export const screenReaderInstructions: ScreenReaderInstructions = {
-  draggable:
-    'Чтобы переместить карточку, нажмите пробел, выберите место стрелками и снова нажмите пробел. Escape отменяет.',
-};
+export const screenReaderInstructions: ScreenReaderInstructions = { draggable: instructions };

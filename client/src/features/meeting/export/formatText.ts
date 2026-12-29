@@ -1,4 +1,5 @@
 import type { SummaryResponse, Task } from '@meeting/shared';
+import { texts } from '@/texts';
 
 export const formatTaskMeta = (task: Task): string =>
   [task.assignee, task.deadline].filter(Boolean).join(' · ');
@@ -10,10 +11,10 @@ export function formatText({ summary, tasks }: SummaryResponse): string {
   });
 
   return [
-    'Краткое резюме',
+    texts.result.summary,
     summary,
     '',
-    'Задачи',
-    ...(lines.length ? lines : ['На этой встрече задачи не обсуждали']),
+    texts.result.tasks,
+    ...(lines.length ? lines : [texts.result.noTasks]),
   ].join('\n');
 }

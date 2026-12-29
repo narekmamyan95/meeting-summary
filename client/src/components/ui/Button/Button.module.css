@@ -8,13 +8,13 @@
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 .primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .primary:hover:not(:disabled) {
@@ -50,7 +50,7 @@
   border: 0;
   background: none;
   color: var(--color-primary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -58,31 +58,5 @@
   .primary,
   .secondary {
     min-height: 44px;
-  }
-}
-
-.icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-button);
-  background: none;
-  color: var(--color-muted);
-}
-
-.icon:hover {
-  background: var(--color-primary-soft);
-  color: var(--color-primary-strong);
-}
-
-@media (max-width: 600px) {
-  .icon {
-    width: 44px;
-    height: 44px;
   }
 }

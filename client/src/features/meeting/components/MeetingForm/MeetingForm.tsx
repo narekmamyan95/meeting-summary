@@ -6,6 +6,7 @@ import { ErrorBanner } from '@/components/ui/ErrorBanner';
 import { CheckCircleIcon } from '@/components/ui/Icons';
 import { Spinner } from '@/components/ui/Spinner';
 import { TextArea } from '@/components/ui/TextArea';
+import { texts } from '@/texts';
 import type { SummaryState } from '../../model/summaryState';
 import styles from './MeetingForm.module.css';
 
@@ -35,8 +36,8 @@ export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
     <Card variant="raised">
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <TextArea
-          label="Вставьте расшифровку разговора"
-          placeholder="Анна: макет отправлю в пятницу. Давид: тогда в понедельник начинаю вёрстку…"
+          label={texts.form.label}
+          placeholder={texts.form.placeholder}
           value={text}
           maxLength={MAX_TEXT_LENGTH}
           readOnly={loading}
@@ -49,22 +50,23 @@ export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
 
         {state.status === 'error' ? (
           <ErrorBanner
-            title="Не получилось составить итоги"
-            message={state.message}
+            title={texts.form.errorTitle}
+            message={`${state.message} ${texts.form.textSaved}`}
+            retryLabel={texts.form.retry}
             onRetry={onSubmit}
           />
         ) : (
           <div className={styles.footer}>
             <span className={styles.hint}>
               {loading ? (
-                'Обычно это занимает несколько секунд'
+                texts.form.waiting
               ) : (
-                <span className={styles.keys}>Запуск: Ctrl + Enter, на Mac ⌘ + Enter</span>
+                <span className={styles.keys}>{texts.form.shortcut}</span>
               )}
             </span>
             <Button type="submit" className={styles.submit} aria-busy={loading} disabled={loading}>
               {loading ? <Spinner /> : <CheckCircleIcon />}
-              {loading ? 'Составляем итоги…' : 'Составить итоги'}
+              {loading ? texts.form.submitting : texts.form.submit}
             </Button>
           </div>
         )}

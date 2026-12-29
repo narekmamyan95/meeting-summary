@@ -1,6 +1,7 @@
 import type { DraggableAttributes } from '@dnd-kit/core';
 import type { KeyboardEventHandler } from 'react';
 import { GripIcon } from '@/components/ui/Icons';
+import { texts } from '@/texts';
 import styles from './DragHandle.module.css';
 
 interface Props {
@@ -18,9 +19,9 @@ export function DragHandle({ name, disabled, attributes, setRef, onKeyDown }: Pr
       type="button"
       className={styles.handle}
       {...attributes}
-      aria-roledescription="перемещаемая карточка"
-      aria-label={`Переместить карточку: ${name}`}
-      title="Перетащите, чтобы поменять порядок"
+      aria-roledescription={texts.card.movable}
+      aria-label={texts.card.move(name)}
+      title={texts.card.moveHint}
       disabled={disabled}
       onKeyDown={onKeyDown}
     >

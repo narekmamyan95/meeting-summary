@@ -10,10 +10,10 @@
 
 .toast {
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-field);
   background: var(--color-text);
-  color: #fff;
-  font-size: 14px;
+  color: var(--color-on-primary);
+  font-size: var(--text-md);
 }
 
 @media (max-width: 600px) {

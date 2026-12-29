@@ -37,6 +37,6 @@
   }
 
   .title {
-    font-size: 24px;
+    font-size: var(--text-xl);
   }
 }

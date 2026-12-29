@@ -10,7 +10,7 @@
   flex-direction: column;
   gap: 6px;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -21,7 +21,7 @@
   border: 1px solid var(--color-input-border);
   border-radius: var(--radius-button);
   color: var(--color-text);
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 .input:focus {
@@ -36,7 +36,7 @@
 
 @media (max-width: 600px) {
   .form input {
-    font-size: 16px;
+    font-size: var(--text-touch);
     min-height: 44px;
   }
 }

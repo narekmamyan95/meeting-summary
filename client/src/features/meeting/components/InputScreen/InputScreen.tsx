@@ -1,4 +1,5 @@
 import { Header } from '@/components/ui/Header';
+import { texts } from '@/texts';
 import type { SummaryState } from '../../model/summaryState';
 import { Hero } from '../Hero';
 import { MeetingForm } from '../MeetingForm';
@@ -14,7 +15,11 @@ interface Props {
 export function InputScreen(props: Props) {
   return (
     <>
-      <Header onHomeClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+      <Header
+        title={texts.app.name}
+        homeLabel={texts.app.homeLink}
+        onHomeClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      />
       <main className={styles.main}>
         <Hero />
         <MeetingForm {...props} />

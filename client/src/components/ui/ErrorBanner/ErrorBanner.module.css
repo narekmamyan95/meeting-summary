@@ -15,11 +15,11 @@
   flex-direction: column;
   gap: 4px;
   min-width: 200px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .text strong {
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 @media (max-width: 600px) {
