@@ -9,7 +9,7 @@ import styles from './TaskCard.module.css';
 import { TaskEditForm } from './TaskEditForm';
 
 /** Высота списка задач в свёрнутой карточке: одинакова у всех. */
-const COLLAPSED_HEIGHT = 180;
+const COLLAPSED_HEIGHT = 130;
 const AVATAR_COLORS = ['#e6eefc', '#f0e6fc', '#e3f5ec', '#fdf0dc'];
 
 interface Props {

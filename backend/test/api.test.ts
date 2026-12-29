@@ -13,7 +13,7 @@ const post = (app: ReturnType<typeof setup>, body: object) =>
 
 describe('POST /api/summary', () => {
   it('возвращает резюме и задачи с уникальными id', async () => {
-    const res = await post(setup(), { text: 'Давид: сделаю' });
+    const res = await post(setup(), { text: '[few] Давид: сделаю' });
     expect(res.status).toBe(200);
     expect(new Set(res.body.tasks.map((t: { id: string }) => t.id)).size).toBe(3);
   });
