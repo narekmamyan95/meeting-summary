@@ -1,6 +1,6 @@
 import type { Task } from '@meeting/shared';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { ApiError, requestSummary } from '../../../api/summaryApi';
+import { ApiError, requestSummary } from '@/api/summaryApi';
 import { initialState, summaryReducer } from '../model/summaryState';
 
 export function useSummary() {

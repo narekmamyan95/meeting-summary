@@ -1,12 +1,12 @@
 import { ERROR_MESSAGES, MAX_TEXT_LENGTH } from '@meeting/shared';
 import type { FormEvent, KeyboardEvent } from 'react';
-import { Button } from '../../../components/ui/Button';
-import { Card } from '../../../components/ui/Card';
-import { ErrorBanner } from '../../../components/ui/ErrorBanner';
-import { CheckCircleIcon } from '../../../components/ui/Icons';
-import { Spinner } from '../../../components/ui/Spinner';
-import { TextArea } from '../../../components/ui/TextArea';
-import type { SummaryState } from '../model/summaryState';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { ErrorBanner } from '@/components/ui/ErrorBanner';
+import { CheckCircleIcon } from '@/components/ui/Icons';
+import { Spinner } from '@/components/ui/Spinner';
+import { TextArea } from '@/components/ui/TextArea';
+import type { SummaryState } from '../../model/summaryState';
 import styles from './MeetingForm.module.css';
 
 interface Props {

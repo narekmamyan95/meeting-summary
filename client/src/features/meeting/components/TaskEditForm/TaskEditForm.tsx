@@ -1,6 +1,6 @@
 import type { Task } from '@meeting/shared';
 import { useState, type FormEvent } from 'react';
-import { Button } from '../../../components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import styles from './TaskEditForm.module.css';
 
 interface Props {

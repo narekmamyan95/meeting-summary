@@ -1,5 +1,5 @@
-import { Button } from '../../../components/ui/Button';
-import { CheckIcon, CopyIcon, DownloadIcon } from '../../../components/ui/Icons';
+import { Button } from '@/components/ui/Button';
+import { CheckIcon, CopyIcon, DownloadIcon } from '@/components/ui/Icons';
 
 interface Props {
   copied: boolean;

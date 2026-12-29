@@ -49,4 +49,43 @@ npm run dev
 - **Перетаскивание карточек**: `@dnd-kit` (мышь, долгое нажатие пальцем, клавиатура). Порядок карточек сохраняется в порядке задач, поэтому копия и PDF совпадают с экраном.
 - **Защита**: лимит длины и числа запросов, таймаут, CORS; текст встреч не пишется в логи.
 
+### Папки клиента
+```text
+client/src/
+  main.tsx                  точка входа
+  app/App.tsx               выбор экрана
+  api/summaryApi.ts         запрос к серверу
+  hooks/useOverflow.ts      общие хуки, не привязанные к фиче
+  styles/global.css         цвета, размеры, шрифт
+  components/ui/            переиспользуемые компоненты без бизнес-логики
+    Button/
+      Button.tsx
+      Button.module.css
+      index.ts              публичный вход компонента
+    Avatar/ Card/ ErrorBanner/ Header/ Icons/ Spinner/ TextArea/ Toast/ VisuallyHidden/
+  features/meeting/         всё про итоги встречи
+    index.ts                публичный вход фичи: InputScreen, ResultScreen, useSummary
+    components/             у каждого компонента своя папка: код, стили, константы
+      TaskCard/
+        TaskCard.tsx
+        TaskCard.module.css
+        constants.ts
+        index.ts
+      ExportActions/ Hero/ InputScreen/ MeetingForm/ ResultScreen/
+      TaskEditForm/ TaskList/ TaskRow/
+    hooks/                  useSummary, useExport
+    model/                  чистая логика и её тесты рядом: *.test.ts
+    export/                 текст для копирования и PDF
+```
+
+Правила:
+- **Один компонент — одна папка.** Рядом лежит всё, что меняется вместе: код, стили, константы.
+  Снаружи компонент берут через `index.ts`, поэтому внутренние файлы можно переименовывать.
+- **`components/ui`** ничего не знает о встречах и задачах, его можно перенести в другой проект.
+- **Фича закрыта.** Снаружи её импортируют только через `@/features/meeting`;
+  обход запрещён правилом ESLint `no-restricted-imports`.
+- **Импорты:** между слоями — через алиас `@/` (корень `src`), внутри фичи — относительные.
+- **Тесты лежат рядом с кодом**: `groupTasks.ts` и `groupTasks.test.ts`.
+  Тест API сервера — в `backend/test`, потому что он проверяет приложение целиком.
+
 TypeScript взят версии 6, потому что инструменты проверки кода ещё не поддерживают 7.

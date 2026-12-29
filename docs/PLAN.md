@@ -11,8 +11,8 @@
 ```text
 meeting-summary/
   client/src/
-    components/ui/     общие компоненты
-    features/meeting/  components, hooks, export
+    components/ui/     общие компоненты, у каждого своя папка
+    features/meeting/  components (папка на компонент), hooks, model, export
     api/               запросы к серверу
     styles/            цвета и размеры
   backend/src/

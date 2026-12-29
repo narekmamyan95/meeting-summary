@@ -2,21 +2,16 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Task } from '@meeting/shared';
 import { type SyntheticEvent, useId, useRef, useState } from 'react';
-import { Button } from '../../../components/ui/Button';
-import { Card } from '../../../components/ui/Card';
-import { CheckIcon, ChevronDownIcon, GripIcon, PencilIcon } from '../../../components/ui/Icons';
-import { useOverflow } from '../hooks/useOverflow';
-import type { TaskGroup } from '../model/groupTasks';
+import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { CheckIcon, ChevronDownIcon, GripIcon, PencilIcon } from '@/components/ui/Icons';
+import { useOverflow } from '@/hooks/useOverflow';
+import type { TaskGroup } from '../../model/groupTasks';
+import { COLLAPSED_HEIGHT, cardId } from './constants';
 import styles from './TaskCard.module.css';
-import { TaskEditForm } from './TaskEditForm';
-import { TaskRow } from './TaskRow';
-
-/** Высота списка задач в свёрнутой карточке: одинакова у всех. */
-const COLLAPSED_HEIGHT = 130;
-const AVATAR_COLORS = ['#e6eefc', '#f0e6fc', '#e3f5ec', '#fdf0dc'];
-
-/** id карточки для перетаскивания; у общих задач имени нет */
-export const cardId = (assignee: string | null) => `card:${assignee ?? ''}`;
+import { TaskEditForm } from '../TaskEditForm';
+import { TaskListItem, TaskRow } from '../TaskRow';
 
 interface Props {
   group: TaskGroup;
@@ -89,15 +84,7 @@ export function TaskCard(props: Props) {
         onMouseDown={onMouseDown}
         onTouchStart={onTouchStart}
       >
-        {assignee && (
-          <span
-            aria-hidden="true"
-            className={styles.avatar}
-            style={{ background: AVATAR_COLORS[colorIndex % AVATAR_COLORS.length] }}
-          >
-            {assignee.charAt(0).toUpperCase()}
-          </span>
-        )}
+        {assignee && <Avatar name={assignee} colorIndex={colorIndex} />}
         <h3 className={styles.name} title={assignee ?? undefined}>
           {name}
         </h3>
@@ -143,7 +130,7 @@ export function TaskCard(props: Props) {
         <ul ref={ref} className={styles.list}>
           {tasks.map((task) =>
             editingId === task.id ? (
-              <li key={task.id} className={styles.item}>
+              <TaskListItem key={task.id}>
                 <TaskEditForm
                   task={task}
                   onSave={(updated) => {
@@ -152,7 +139,7 @@ export function TaskCard(props: Props) {
                   }}
                   onCancel={() => onEdit(null)}
                 />
-              </li>
+              </TaskListItem>
             ) : (
               <TaskRow
                 key={task.id}

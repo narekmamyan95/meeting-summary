@@ -1,6 +1,4 @@
-import { InputScreen } from './features/meeting/components/InputScreen';
-import { ResultScreen } from './features/meeting/components/ResultScreen';
-import { useSummary } from './features/meeting/hooks/useSummary';
+import { InputScreen, ResultScreen, useSummary } from '@/features/meeting';
 
 export function App() {
   const meeting = useSummary();

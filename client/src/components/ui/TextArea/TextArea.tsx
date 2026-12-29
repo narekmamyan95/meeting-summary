@@ -1,5 +1,5 @@
 import { useId, type TextareaHTMLAttributes } from 'react';
-import { AlertIcon } from './Icons';
+import { AlertIcon } from '@/components/ui/Icons';
 import styles from './TextArea.module.css';
 
 interface Props extends TextareaHTMLAttributes<HTMLTextAreaElement> {

@@ -1,7 +1,7 @@
-import { Header } from '../../../components/ui/Header';
-import type { SummaryState } from '../model/summaryState';
-import { Hero } from './Hero';
-import { MeetingForm } from './MeetingForm';
+import { Header } from '@/components/ui/Header';
+import type { SummaryState } from '../../model/summaryState';
+import { Hero } from '../Hero';
+import { MeetingForm } from '../MeetingForm';
 import styles from './InputScreen.module.css';
 
 interface Props {

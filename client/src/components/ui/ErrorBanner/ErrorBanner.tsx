@@ -1,6 +1,6 @@
-import { Button } from './Button';
+import { Button } from '@/components/ui/Button';
 import styles from './ErrorBanner.module.css';
-import { AlertIcon } from './Icons';
+import { AlertIcon } from '@/components/ui/Icons';
 
 interface Props {
   title: string;

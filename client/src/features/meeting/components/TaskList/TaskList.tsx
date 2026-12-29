@@ -16,9 +16,9 @@ import {
 } from '@dnd-kit/sortable';
 import type { Task } from '@meeting/shared';
 import { useState } from 'react';
-import { Card } from '../../../components/ui/Card';
-import { groupByAssignee, orderByGroup } from '../model/groupTasks';
-import { cardId, TaskCard } from './TaskCard';
+import { Card } from '@/components/ui/Card';
+import { groupByAssignee, orderByGroup } from '../../model/groupTasks';
+import { cardId, TaskCard } from '../TaskCard';
 import styles from './TaskList.module.css';
 
 interface Props {

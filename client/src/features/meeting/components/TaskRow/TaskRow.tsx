@@ -1,7 +1,13 @@
 import type { Task } from '@meeting/shared';
 import type { ReactNode } from 'react';
-import { CalendarIcon } from '../../../components/ui/Icons';
-import styles from './TaskCard.module.css';
+import { CalendarIcon } from '@/components/ui/Icons';
+import { VisuallyHidden } from '@/components/ui/VisuallyHidden';
+import styles from './TaskRow.module.css';
+
+/** Пункт списка задач с отступами и разделителем; внутри может быть строка или форма. */
+export function TaskListItem({ children }: { children: ReactNode }) {
+  return <li className={styles.item}>{children}</li>;
+}
 
 interface Props {
   task: Task;
@@ -12,7 +18,7 @@ interface Props {
 /** Строка задачи: точка, название, срок. */
 export function TaskRow({ task, action }: Props) {
   return (
-    <li className={styles.item}>
+    <TaskListItem>
       <span className={styles.marker} aria-hidden="true">
         <span className={styles.dot} />
       </span>
@@ -21,12 +27,12 @@ export function TaskRow({ task, action }: Props) {
         {task.deadline && (
           <p className={styles.deadline}>
             <CalendarIcon />
-            <span className={styles.srOnly}>Срок: </span>
+            <VisuallyHidden>Срок: </VisuallyHidden>
             {task.deadline}
           </p>
         )}
       </div>
       {action}
-    </li>
+    </TaskListItem>
   );
 }
