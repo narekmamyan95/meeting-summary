@@ -6,6 +6,7 @@ import { useExport } from '../../hooks/useExport';
 import { ExportActions } from '../ExportActions';
 import styles from './ResultScreen.module.css';
 import { TaskList } from '../TaskList';
+import { TasksHeader } from './TasksHeader';
 
 interface Props {
   result: SummaryResponse;
@@ -21,7 +22,6 @@ export function ResultScreen(props: Props) {
 
   return (
     <>
-      {/* название ведёт на главную; текст встречи сохраняется, как у «Изменить текст» */}
       <Header onHomeClick={onEditText}>
         <Button variant="secondary" onClick={onNewMeeting}>
           Новая встреча
@@ -38,19 +38,7 @@ export function ResultScreen(props: Props) {
         </section>
 
         <section className={styles.tasks}>
-          <div className={styles.tasksHead}>
-            <h2 className={styles.title}>
-              Задачи{result.tasks.length > 0 && ` · ${result.tasks.length}`}
-            </h2>
-            {result.tasks.length > 0 && (
-              <p className={styles.dragHint}>
-                <span className={styles.hintMouse}>Карточки можно перетаскивать за шапку</span>
-                <span className={styles.hintTouch}>
-                  Удерживайте шапку карточки, чтобы перетащить
-                </span>
-              </p>
-            )}
-          </div>
+          <TasksHeader count={result.tasks.length} />
           <TaskList tasks={result.tasks} onUpdate={onUpdateTask} onReorder={onReorderTasks} />
         </section>
 
@@ -60,8 +48,6 @@ export function ResultScreen(props: Props) {
           </Button>
         </div>
       </main>
-
-      {/* На телефоне экспорт закреплён внизу, под большим пальцем */}
       <div className={styles.bottomBar}>
         <ExportActions {...exporter} />
       </div>

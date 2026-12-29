@@ -24,7 +24,7 @@ export function useExport(result: SummaryResponse) {
   const downloadPdf = async () => {
     setPreparingPdf(true);
     try {
-      // Библиотека PDF тяжёлая, поэтому грузится только по клику.
+      // @react-pdf is heavy, so it is loaded only on the first download
       const module = await import('../export/downloadPdf');
       await module.downloadPdf(result);
     } catch {

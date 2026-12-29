@@ -8,7 +8,6 @@ export function useSummary() {
   const [state, dispatch] = useReducer(summaryReducer, initialState);
   const request = useRef<AbortController | null>(null);
 
-  // Уход со страницы отменяет незавершённый запрос.
   useEffect(() => () => request.current?.abort(), []);
 
   const setText = useCallback(
@@ -21,7 +20,7 @@ export function useSummary() {
 
   const submit = useCallback(async () => {
     if (!text.trim()) return dispatch({ type: 'emptySubmitted' });
-    // ref меняется сразу, поэтому двойной клик не отправит второй запрос.
+    // a ref updates synchronously, so a double click cannot start a second request
     if (request.current) return;
 
     const controller = new AbortController();

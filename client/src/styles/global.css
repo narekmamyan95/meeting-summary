@@ -59,7 +59,6 @@ button {
   outline-offset: 2px;
 }
 
-/* у полей ввода фокус показывает их собственная граница, без синей обводки */
 input:focus-visible,
 textarea:focus-visible {
   outline: none;

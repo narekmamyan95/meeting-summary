@@ -10,7 +10,7 @@ interface Props extends HTMLAttributes<HTMLElement> {
 export function Card({ as: Tag = 'div', variant = 'flat', className = '', ref, ...props }: Props) {
   return (
     <Tag
-      // div и article — оба HTMLElement; TypeScript не может сузить тип для динамического тега
+      // div and article are both HTMLElement, but TS cannot narrow a dynamic tag
       ref={ref as Ref<HTMLDivElement>}
       className={`${styles.card} ${styles[variant]} ${className}`}
       {...props}

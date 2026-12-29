@@ -9,11 +9,8 @@
   flex: none;
   width: 72px;
   height: 72px;
-  stroke: var(--color-primary);
-}
-
-.lines {
-  stroke: var(--color-text);
+  --icon-secondary: var(--color-text);
+  color: var(--color-primary);
 }
 
 .title {

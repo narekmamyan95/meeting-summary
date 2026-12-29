@@ -14,7 +14,6 @@ interface Props {
 export function InputScreen(props: Props) {
   return (
     <>
-      {/* мы уже на главной: только возвращаемся наверх, введённый текст не теряется */}
       <Header onHomeClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
       <main className={styles.main}>
         <Hero />

@@ -4,16 +4,15 @@ import styles from './Header.module.css';
 
 interface Props {
   children?: ReactNode;
-  /** что делать по клику на название; без него — обычный переход на главную */
   onHomeClick?: () => void;
 }
 
+const isPlainClick = (event: MouseEvent) =>
+  event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+
 export function Header({ children, onHomeClick }: Props) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    // Ctrl/⌘-клик и средняя кнопка открывают новую вкладку, как у обычной ссылки
-    if (!onHomeClick || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) {
-      return;
-    }
+    if (!onHomeClick || !isPlainClick(event)) return;
     event.preventDefault();
     onHomeClick();
   };

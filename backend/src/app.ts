@@ -8,7 +8,6 @@ import type { LlmProvider } from './providers/types';
 import { createSummaryRouter } from './routes/summaryRoutes';
 import { createSummaryService } from './services/summaryService';
 
-/** Провайдер передаётся снаружи, поэтому в тестах его легко подменить. */
 export const createApp = (config: Config, provider: LlmProvider) => {
   const app = express();
   const service = createSummaryService(provider, config.LLM_TIMEOUT_MS);

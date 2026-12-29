@@ -1,7 +1,6 @@
 import type { SummaryResponse, Task } from '@meeting/shared';
 import { groupOrder, initialOrder, orderByGroup } from './groupTasks';
 
-/** Размеченное объединение: «загрузка и ошибка одновременно» записать нельзя. */
 export type SummaryState =
   | { status: 'idle'; emptyError: boolean }
   | { status: 'loading' }
@@ -17,10 +16,6 @@ export type SummaryAction =
   | { type: 'tasksReordered'; tasks: Task[] }
   | { type: 'reset' };
 
-/**
- * Карточки остаются на местах. Новый человек появляется перед общими задачами,
- * а задача уходит в конец его карточки.
- */
 function keepOrder(tasks: readonly Task[], assignee: string | null) {
   const order = groupOrder(tasks);
   if (order.includes(assignee)) return order;

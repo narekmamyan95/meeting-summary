@@ -11,13 +11,11 @@ export const summaryRequestSchema = z.object({
     .max(MAX_TEXT_LENGTH, ERROR_MESSAGES.TEXT_TOO_LONG),
 });
 
-/** Пустая строка и «нет» от модели означают одно и то же: значение не названо. */
 const optionalText = z
   .string()
   .nullable()
   .transform((value) => value?.trim() || null);
 
-/** То, что должна вернуть модель (без id). */
 export const modelOutputSchema = z.object({
   summary: z.string().trim().min(1),
   tasks: z.array(

@@ -8,7 +8,7 @@ export const createSummaryService = (provider: LlmProvider, timeoutMs: number) =
     const signal = AbortSignal.timeout(timeoutMs);
 
     try {
-      // Ответ модели проверяется всегда, даже если провайдер обещает нужный формат.
+      // validate the model output even when the provider promises structured output
       const output = modelOutputSchema.parse(await provider.summarize(text, signal));
       return {
         summary: output.summary,

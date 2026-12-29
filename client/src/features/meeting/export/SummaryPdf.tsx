@@ -6,7 +6,7 @@ import latin400 from '@fontsource/wix-madefor-display/files/wix-madefor-display-
 import latin700 from '@fontsource/wix-madefor-display/files/wix-madefor-display-latin-700-normal.woff?url';
 import { formatTaskMeta } from './formatText';
 
-// Шрифт разбит на части по алфавитам: цифры и латиница берутся из latin.
+// fontsource splits the font by script: digits and Latin letters live in the latin subset
 Font.register({
   family: 'WixCyrillic',
   fonts: [{ src: cyrillic400 }, { src: cyrillic700, fontWeight: 700 }],

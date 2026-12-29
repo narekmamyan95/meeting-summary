@@ -1,6 +1,5 @@
 import type { SummaryResponse, Task } from '@meeting/shared';
 
-/** «Давид · до 8 января» — только то, что действительно названо. */
 export const formatTaskMeta = (task: Task): string =>
   [task.assignee, task.deadline].filter(Boolean).join(' · ');
 

@@ -10,7 +10,6 @@ export default defineConfig(
   { rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } },
   { files: ['client/**/*.{ts,tsx}'], ...reactHooks.configs.flat.recommended },
   {
-    // Снаружи фичи — только её публичный вход (features/<name>/index.ts)
     files: ['client/src/**/*.{ts,tsx}'],
     ignores: ['client/src/features/**'],
     rules: {

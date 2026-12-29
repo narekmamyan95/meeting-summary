@@ -10,7 +10,6 @@ export const ERROR_CODES = [
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
-/** Тексты для пользователя: одни и те же на клиенте и сервере. */
 export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   EMPTY_TEXT: 'Сначала вставьте текст встречи',
   TEXT_TOO_LONG: 'Текст слишком длинный. Разделите встречу на части.',

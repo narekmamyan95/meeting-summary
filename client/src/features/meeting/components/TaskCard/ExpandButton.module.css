@@ -1,0 +1,14 @@
+.chevron {
+  display: inline-flex;
+  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

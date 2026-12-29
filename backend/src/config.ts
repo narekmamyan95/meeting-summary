@@ -11,5 +11,4 @@ const envSchema = z.object({
 
 export type Config = z.infer<typeof envSchema>;
 
-/** Неверная настройка останавливает сервер сразу при запуске, а не на первом запросе. */
 export const loadConfig = (env: NodeJS.ProcessEnv = process.env): Config => envSchema.parse(env);
