@@ -5,7 +5,7 @@
 
 ## Что сделать
 - Vite + React, цвета и размеры из дизайна в CSS-переменных
-- `Button`, `TextArea`, `Card`, `Header`, `ErrorBanner`, `Skeleton`, `Toast`, каждый в своём файле
+- `Button`, `TextArea`, `Card`, `Header`, `ErrorBanner`, `Toast`, каждый в своём файле
 
 ## Готово, когда
 - [x] Компоненты совпадают с экраном «Кнопки и цвета»

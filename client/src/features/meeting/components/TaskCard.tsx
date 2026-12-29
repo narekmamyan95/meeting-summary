@@ -1,8 +1,9 @@
 import type { Task } from '@meeting/shared';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
-import { PencilIcon } from '../../../components/ui/Icons';
+import { CheckIcon, PencilIcon } from '../../../components/ui/Icons';
 import type { TaskGroup } from '../model/groupTasks';
+import { useState } from 'react';
 import styles from './TaskCard.module.css';
 import { TaskEditForm } from './TaskEditForm';
 
@@ -25,6 +26,9 @@ export function TaskCard(props: Props) {
   const { assignee, tasks } = group;
   const visible = expanded ? tasks : tasks.slice(0, VISIBLE_TASKS);
   const extra = tasks.length - VISIBLE_TASKS;
+  // Карандаш в шапке: одну задачу открывает сразу, из нескольких даёт выбрать
+  const [picking, setPicking] = useState(false);
+  const single = tasks.length === 1 ? tasks[0] : undefined;
 
   return (
     <Card as="article" variant={assignee ? 'flat' : 'outlined'}>
@@ -39,27 +43,52 @@ export function TaskCard(props: Props) {
           </span>
         )}
         <h3 className={styles.name}>{assignee ?? 'Общие задачи'}</h3>
+        <Button
+          variant="icon"
+          className={styles.edit}
+          title={picking && !single ? 'Готово' : 'Изменить'}
+          aria-label={
+            single ? `Изменить задачу: ${single.title}` : `Изменить задачи: ${assignee ?? 'общие'}`
+          }
+          aria-pressed={single ? undefined : picking}
+          onClick={() => {
+            if (single) return onEdit(single.id);
+            if (picking) onEdit(null);
+            setPicking(!picking);
+          }}
+        >
+          {picking && !single ? <CheckIcon /> : <PencilIcon />}
+        </Button>
       </div>
 
       <ul className={styles.list}>
         {visible.map((task) => (
           <li key={task.id} className={styles.item}>
             {editingId === task.id ? (
-              <TaskEditForm task={task} onSave={onSave} onCancel={() => onEdit(null)} />
+              <TaskEditForm
+                task={task}
+                onSave={(updated) => {
+                  setPicking(false);
+                  onSave(updated);
+                }}
+                onCancel={() => onEdit(null)}
+              />
             ) : (
               <>
                 <div className={styles.text}>
                   <p className={styles.title}>{task.title}</p>
                   {task.deadline && <span className={styles.deadline}>{task.deadline}</span>}
                 </div>
-                <Button
-                  variant="icon"
-                  title="Изменить"
-                  aria-label={`Изменить задачу: ${task.title}`}
-                  onClick={() => onEdit(task.id)}
-                >
-                  <PencilIcon />
-                </Button>
+                {picking && !single && (
+                  <Button
+                    variant="icon"
+                    title="Изменить"
+                    aria-label={`Изменить задачу: ${task.title}`}
+                    onClick={() => onEdit(task.id)}
+                  >
+                    <PencilIcon />
+                  </Button>
+                )}
               </>
             )}
           </li>

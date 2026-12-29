@@ -4,7 +4,6 @@ import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
 import { ErrorBanner } from '../../../components/ui/ErrorBanner';
 import { CheckCircleIcon } from '../../../components/ui/Icons';
-import { Skeleton } from '../../../components/ui/Skeleton';
 import { Spinner } from '../../../components/ui/Spinner';
 import { TextArea } from '../../../components/ui/TextArea';
 import type { SummaryState } from '../model/summaryState';
@@ -69,8 +68,6 @@ export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
             </Button>
           </div>
         )}
-
-        {loading && <Skeleton />}
       </form>
     </Card>
   );
