@@ -24,6 +24,10 @@
   font-size: 14px;
 }
 
+.input:focus {
+  border-color: var(--color-input-focus);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

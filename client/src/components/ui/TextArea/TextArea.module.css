@@ -22,6 +22,11 @@
   line-height: 1.6;
 }
 
+.textarea:focus {
+  border-color: var(--color-input-border);
+  background: var(--color-surface);
+}
+
 .textarea::placeholder {
   color: var(--color-placeholder);
 }
