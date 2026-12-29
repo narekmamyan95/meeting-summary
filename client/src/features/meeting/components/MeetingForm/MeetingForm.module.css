@@ -17,12 +17,16 @@
   font-size: var(--text-sm);
 }
 
-.submit {
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-left: auto;
 }
 
 @media (max-width: 600px) {
-  .submit {
+  .buttons {
+    flex-direction: column-reverse;
     width: 100%;
   }
 }

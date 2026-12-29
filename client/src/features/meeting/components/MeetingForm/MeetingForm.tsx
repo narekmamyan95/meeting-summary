@@ -15,9 +15,10 @@ interface Props {
   state: SummaryState;
   onTextChange: (value: string) => void;
   onSubmit: () => void;
+  onShowResult?: () => void;
 }
 
-export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
+export function MeetingForm({ text, state, onTextChange, onSubmit, onShowResult }: Props) {
   const loading = state.status === 'loading';
 
   const handleSubmit = (event: FormEvent) => {
@@ -64,10 +65,17 @@ export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
                 <span className={styles.keys}>{texts.form.shortcut}</span>
               )}
             </span>
-            <Button type="submit" className={styles.submit} aria-busy={loading} disabled={loading}>
-              {loading ? <Spinner /> : <CheckCircleIcon />}
-              {loading ? texts.form.submitting : texts.form.submit}
-            </Button>
+            <div className={styles.buttons}>
+              {onShowResult && !loading && (
+                <Button variant="secondary" onClick={onShowResult}>
+                  {texts.form.backToResult}
+                </Button>
+              )}
+              <Button type="submit" aria-busy={loading} disabled={loading}>
+                {loading ? <Spinner /> : <CheckCircleIcon />}
+                {loading ? texts.form.submitting : texts.form.submit}
+              </Button>
+            </div>
           </div>
         )}
       </form>

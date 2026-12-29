@@ -17,6 +17,7 @@ export const ru = {
     errorTitle: 'Не получилось составить итоги',
     textSaved: 'Ваш текст сохранён.',
     retry: 'Повторить',
+    backToResult: 'Вернуться к итогам',
   },
   result: {
     newMeeting: 'Новая встреча',

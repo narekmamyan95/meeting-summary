@@ -15,6 +15,7 @@ describe('summaryReducer', () => {
     const next = summaryReducer(
       {
         status: 'success',
+        text: 't',
         result: { summary: 's', tasks: [task('1', 'Давид'), task('2', null), task('3', null)] },
       },
       { type: 'taskUpdated', task: task('3', 'Анна') },
@@ -29,7 +30,7 @@ describe('summaryReducer', () => {
 
   it('правка задачи перегруппировывает список', () => {
     const next = summaryReducer(
-      { status: 'success', result: { summary: 's', tasks: [task('1', null)] } },
+      { status: 'success', result: { summary: 's', tasks: [task('1', null)] }, text: 't' },
       { type: 'taskUpdated', task: task('1', 'Анна') },
     );
     if (next.status !== 'success') throw new Error('unexpected state');

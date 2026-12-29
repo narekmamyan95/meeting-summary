@@ -10,6 +10,7 @@ interface Props {
   state: SummaryState;
   onTextChange: (value: string) => void;
   onSubmit: () => void;
+  onShowResult?: () => void;
 }
 
 export function InputScreen(props: Props) {

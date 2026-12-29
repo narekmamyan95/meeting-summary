@@ -5,12 +5,12 @@ export type SummaryState =
   | { status: 'idle'; emptyError: boolean }
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'success'; result: SummaryResponse };
+  | { status: 'success'; result: SummaryResponse; text: string };
 
 export type SummaryAction =
   | { type: 'emptySubmitted' }
   | { type: 'requested' }
-  | { type: 'succeeded'; result: SummaryResponse }
+  | { type: 'succeeded'; result: SummaryResponse; text: string }
   | { type: 'failed'; message: string }
   | { type: 'taskUpdated'; task: Task }
   | { type: 'tasksReordered'; tasks: Task[] }
@@ -34,6 +34,7 @@ export function summaryReducer(state: SummaryState, action: SummaryAction): Summ
     case 'succeeded':
       return {
         status: 'success',
+        text: action.text,
         result: {
           ...action.result,
           tasks: orderByGroup(action.result.tasks, initialOrder(action.result.tasks)),
