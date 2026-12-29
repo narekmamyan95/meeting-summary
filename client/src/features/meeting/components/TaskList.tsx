@@ -13,6 +13,16 @@ interface Props {
 export function TaskList({ tasks, onUpdate }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  // здесь, а не в карточке: после смены ответственного нужно раскрыть новую группу
+  const [expanded, setExpanded] = useState<ReadonlySet<string | null>>(new Set());
+
+  const toggle = (assignee: string | null) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (!next.delete(assignee)) next.add(assignee);
+      return next;
+    });
+
   if (tasks.length === 0) {
     return (
       <Card className={styles.empty}>
@@ -30,8 +40,13 @@ export function TaskList({ tasks, onUpdate }: Props) {
           group={group}
           colorIndex={index}
           editingId={editingId}
+          expanded={expanded.has(group.assignee)}
+          onToggle={() => toggle(group.assignee)}
           onEdit={setEditingId}
           onSave={(task) => {
+            if (task.assignee !== group.assignee) {
+              setExpanded((current) => new Set(current).add(task.assignee));
+            }
             onUpdate(task);
             setEditingId(null);
           }}

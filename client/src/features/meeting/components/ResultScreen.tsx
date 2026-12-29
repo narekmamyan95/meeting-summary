@@ -35,7 +35,9 @@ export function ResultScreen({ result, onUpdateTask, onEditText, onNewMeeting }:
         </section>
 
         <section className={styles.tasks}>
-          <h2 className={styles.title}>Задачи</h2>
+          <h2 className={styles.title}>
+            Задачи{result.tasks.length > 0 && ` · ${result.tasks.length}`}
+          </h2>
           <TaskList tasks={result.tasks} onUpdate={onUpdateTask} />
         </section>
 

@@ -1,22 +1,30 @@
 import type { Task } from '@meeting/shared';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
+import { PencilIcon } from '../../../components/ui/Icons';
 import type { TaskGroup } from '../model/groupTasks';
 import styles from './TaskCard.module.css';
 import { TaskEditForm } from './TaskEditForm';
 
+/** Сколько задач человека видно, пока карточка свёрнута. */
+const VISIBLE_TASKS = 5;
 const AVATAR_COLORS = ['#e6eefc', '#f0e6fc', '#e3f5ec', '#fdf0dc'];
 
 interface Props {
   group: TaskGroup;
   colorIndex: number;
   editingId: string | null;
+  expanded: boolean;
+  onToggle: () => void;
   onEdit: (id: string | null) => void;
   onSave: (task: Task) => void;
 }
 
-export function TaskCard({ group, colorIndex, editingId, onEdit, onSave }: Props) {
+export function TaskCard(props: Props) {
+  const { group, colorIndex, editingId, expanded, onToggle, onEdit, onSave } = props;
   const { assignee, tasks } = group;
+  const visible = expanded ? tasks : tasks.slice(0, VISIBLE_TASKS);
+  const extra = tasks.length - VISIBLE_TASKS;
 
   return (
     <Card as="article" variant={assignee ? 'flat' : 'outlined'}>
@@ -34,26 +42,40 @@ export function TaskCard({ group, colorIndex, editingId, onEdit, onSave }: Props
       </div>
 
       <ul className={styles.list}>
-        {tasks.map((task) => (
+        {visible.map((task) => (
           <li key={task.id} className={styles.item}>
             {editingId === task.id ? (
               <TaskEditForm task={task} onSave={onSave} onCancel={() => onEdit(null)} />
             ) : (
               <>
-                <p className={styles.title}>{task.title}</p>
-                {task.deadline && <span className={styles.deadline}>{task.deadline}</span>}
+                <div className={styles.text}>
+                  <p className={styles.title}>{task.title}</p>
+                  {task.deadline && <span className={styles.deadline}>{task.deadline}</span>}
+                </div>
                 <Button
-                  variant="link"
+                  variant="icon"
+                  title="Изменить"
                   aria-label={`Изменить задачу: ${task.title}`}
                   onClick={() => onEdit(task.id)}
                 >
-                  Изменить
+                  <PencilIcon />
                 </Button>
               </>
             )}
           </li>
         ))}
       </ul>
+
+      {extra > 0 && (
+        <Button
+          variant="link"
+          className={styles.toggle}
+          aria-expanded={expanded}
+          onClick={onToggle}
+        >
+          {expanded ? 'Свернуть' : `Показать ещё ${extra}`}
+        </Button>
+      )}
     </Card>
   );
 }

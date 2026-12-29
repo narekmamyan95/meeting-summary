@@ -41,7 +41,9 @@ export function MeetingForm({ text, state, onTextChange, onSubmit }: Props) {
           value={text}
           maxLength={MAX_TEXT_LENGTH}
           readOnly={loading}
-          error={state.status === 'idle' && state.emptyError ? ERROR_MESSAGES.EMPTY_TEXT : undefined}
+          error={
+            state.status === 'idle' && state.emptyError ? ERROR_MESSAGES.EMPTY_TEXT : undefined
+          }
           onChange={(event) => onTextChange(event.target.value)}
           onKeyDown={handleKeyDown}
         />
