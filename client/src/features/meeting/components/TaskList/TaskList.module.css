@@ -5,21 +5,6 @@
   gap: 12px;
 }
 
-.empty {
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-
-.emptyTitle {
-  font-size: var(--text-lg);
-  font-weight: 700;
-}
-
-.emptyText {
-  color: var(--color-muted);
-}
-
 @media (min-width: 601px) and (max-width: 1023px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

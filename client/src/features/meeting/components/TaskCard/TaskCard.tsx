@@ -11,9 +11,9 @@ import type { TaskGroup } from '../../model/groupTasks';
 import { TaskEditForm } from '../TaskEditForm';
 import { TaskListItem, TaskRow } from '../TaskRow';
 import { COLLAPSED_HEIGHT, cardName } from './constants';
-import { DragHandle } from './DragHandle';
-import { EditButton } from './EditButton';
-import { ExpandButton } from './ExpandButton';
+import { DragHandle } from './components/DragHandle';
+import { EditButton } from './components/EditButton';
+import { ExpandButton } from './components/ExpandButton';
 import styles from './TaskCard.module.css';
 import { useCardDrag } from './useCardDrag';
 

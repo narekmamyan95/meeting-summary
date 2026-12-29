@@ -4,7 +4,7 @@ import type { Task } from '@meeting/shared';
 import { useState } from 'react';
 import { groupByAssignee } from '../../model/groupTasks';
 import { TaskCard } from '../TaskCard';
-import { NoTasks } from './NoTasks';
+import { NoTasks } from './components/NoTasks';
 import styles from './TaskList.module.css';
 import { useCardSorting } from './useCardSorting';
 import { useExpandedCards } from './useExpandedCards';

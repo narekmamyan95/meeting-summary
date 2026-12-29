@@ -7,7 +7,7 @@ import { useExport } from '../../hooks/useExport';
 import { ExportActions } from '../ExportActions';
 import styles from './ResultScreen.module.css';
 import { TaskList } from '../TaskList';
-import { TasksHeader } from './TasksHeader';
+import { TasksHeader } from './components/TasksHeader';
 
 interface Props {
   result: SummaryResponse;
