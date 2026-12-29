@@ -1,7 +1,7 @@
 import type { Task } from '@meeting/shared';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
-import { CheckIcon, ChevronDownIcon, PencilIcon } from '../../../components/ui/Icons';
+import { CalendarIcon, CheckIcon, ChevronDownIcon, PencilIcon } from '../../../components/ui/Icons';
 import { useOverflow } from '../hooks/useOverflow';
 import type { TaskGroup } from '../model/groupTasks';
 import { useId, useRef, useState } from 'react';
@@ -65,6 +65,9 @@ export function TaskCard(props: Props) {
         <h3 className={styles.name} title={assignee ?? undefined}>
           {assignee ?? 'Общие задачи'}
         </h3>
+        <span className={styles.count} aria-label={`задач: ${tasks.length}`}>
+          {tasks.length}
+        </span>
         <Button
           variant="icon"
           className={styles.edit}
@@ -102,9 +105,16 @@ export function TaskCard(props: Props) {
                 />
               ) : (
                 <>
+                  <span className={styles.marker} aria-hidden="true" />
                   <div className={styles.text}>
                     <p className={styles.title}>{task.title}</p>
-                    {task.deadline && <span className={styles.deadline}>{task.deadline}</span>}
+                    {task.deadline && (
+                      <p className={styles.deadline}>
+                        <CalendarIcon />
+                        <span className={styles.srOnly}>Срок: </span>
+                        {task.deadline}
+                      </p>
+                    )}
                   </div>
                   {picking && !single && (
                     <Button
