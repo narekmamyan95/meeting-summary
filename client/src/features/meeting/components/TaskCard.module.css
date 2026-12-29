@@ -18,8 +18,10 @@
 
 .name {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14px;
-  overflow-wrap: anywhere;
 }
 
 .list {
@@ -46,8 +48,19 @@
   min-width: 0;
 }
 
-.toggle {
-  align-self: flex-start;
+.body {
+  overflow: hidden;
+}
+
+/* мягкое затухание: видно, что список продолжается */
+.faded {
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
 }
 
 .title {
