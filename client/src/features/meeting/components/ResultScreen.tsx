@@ -10,11 +10,13 @@ import { TaskList } from './TaskList';
 interface Props {
   result: SummaryResponse;
   onUpdateTask: (task: Task) => void;
+  onReorderTasks: (tasks: Task[]) => void;
   onEditText: () => void;
   onNewMeeting: () => void;
 }
 
-export function ResultScreen({ result, onUpdateTask, onEditText, onNewMeeting }: Props) {
+export function ResultScreen(props: Props) {
+  const { result, onUpdateTask, onReorderTasks, onEditText, onNewMeeting } = props;
   const exporter = useExport(result);
 
   return (
@@ -35,10 +37,20 @@ export function ResultScreen({ result, onUpdateTask, onEditText, onNewMeeting }:
         </section>
 
         <section className={styles.tasks}>
-          <h2 className={styles.title}>
-            Задачи{result.tasks.length > 0 && ` · ${result.tasks.length}`}
-          </h2>
-          <TaskList tasks={result.tasks} onUpdate={onUpdateTask} />
+          <div className={styles.tasksHead}>
+            <h2 className={styles.title}>
+              Задачи{result.tasks.length > 0 && ` · ${result.tasks.length}`}
+            </h2>
+            {result.tasks.length > 0 && (
+              <p className={styles.dragHint}>
+                <span className={styles.hintMouse}>
+                  Перетащите задачу, чтобы передать её другому
+                </span>
+                <span className={styles.hintTouch}>Удерживайте задачу, чтобы перетащить</span>
+              </p>
+            )}
+          </div>
+          <TaskList tasks={result.tasks} onUpdate={onUpdateTask} onReorder={onReorderTasks} />
         </section>
 
         <div className={styles.back}>

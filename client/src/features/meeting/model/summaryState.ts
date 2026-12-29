@@ -1,4 +1,5 @@
 import type { SummaryResponse, Task } from '@meeting/shared';
+import { groupOrder, orderByGroup } from './groupTasks';
 
 /** Размеченное объединение: «загрузка и ошибка одновременно» записать нельзя. */
 export type SummaryState =
@@ -13,6 +14,7 @@ export type SummaryAction =
   | { type: 'succeeded'; result: SummaryResponse }
   | { type: 'failed'; message: string }
   | { type: 'taskUpdated'; task: Task }
+  | { type: 'tasksReordered'; tasks: Task[] }
   | { type: 'reset' };
 
 export const initialState: SummaryState = { status: 'idle', emptyError: false };
@@ -24,7 +26,10 @@ export function summaryReducer(state: SummaryState, action: SummaryAction): Summ
     case 'requested':
       return { status: 'loading' };
     case 'succeeded':
-      return { status: 'success', result: action.result };
+      return {
+        status: 'success',
+        result: { ...action.result, tasks: orderByGroup(action.result.tasks) },
+      };
     case 'failed':
       return { status: 'error', message: action.message };
     case 'taskUpdated':
@@ -33,9 +38,16 @@ export function summaryReducer(state: SummaryState, action: SummaryAction): Summ
         ...state,
         result: {
           ...state.result,
-          tasks: state.result.tasks.map((t) => (t.id === action.task.id ? action.task : t)),
+          // задача уходит в конец карточки нового человека, карточки остаются на местах
+          tasks: orderByGroup(
+            state.result.tasks.map((t) => (t.id === action.task.id ? action.task : t)),
+            groupOrder(state.result.tasks),
+          ),
         },
       };
+    case 'tasksReordered':
+      if (state.status !== 'success') return state;
+      return { ...state, result: { ...state.result, tasks: action.tasks } };
     case 'reset':
       return initialState;
   }

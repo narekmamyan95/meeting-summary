@@ -79,3 +79,31 @@
     padding: 0 10px;
   }
 }
+
+.tasksHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.dragHint {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.hintTouch {
+  display: none;
+}
+
+/* на сенсорных экранах перетаскивают долгим нажатием */
+@media (hover: none) {
+  .hintMouse {
+    display: none;
+  }
+
+  .hintTouch {
+    display: inline;
+  }
+}

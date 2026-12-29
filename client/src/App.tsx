@@ -9,6 +9,7 @@ export function App() {
     <ResultScreen
       result={meeting.state.result}
       onUpdateTask={meeting.updateTask}
+      onReorderTasks={meeting.reorderTasks}
       onEditText={meeting.editText}
       onNewMeeting={meeting.startOver}
     />

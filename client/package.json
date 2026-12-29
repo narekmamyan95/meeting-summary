@@ -16,6 +16,9 @@
     "vite": "^8.4.6"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
     "@fontsource/wix-madefor-display": "^5.3.1",
     "@meeting/shared": "^1.0.0",
     "@react-pdf/renderer": "^4.9.2",

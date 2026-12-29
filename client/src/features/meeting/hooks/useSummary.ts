@@ -46,6 +46,7 @@ export function useSummary() {
     setText,
     submit,
     updateTask: (task: Task) => dispatch({ type: 'taskUpdated', task }),
+    reorderTasks: (tasks: Task[]) => dispatch({ type: 'tasksReordered', tasks }),
     editText: () => dispatch({ type: 'reset' }),
     startOver: () => {
       setTextValue('');
