@@ -21,7 +21,8 @@ export function ResultScreen(props: Props) {
 
   return (
     <>
-      <Header>
+      {/* название ведёт на главную; текст встречи сохраняется, как у «Изменить текст» */}
+      <Header onHomeClick={onEditText}>
         <Button variant="secondary" onClick={onNewMeeting}>
           Новая встреча
         </Button>
