@@ -43,10 +43,10 @@ export function ResultScreen(props: Props) {
             </h2>
             {result.tasks.length > 0 && (
               <p className={styles.dragHint}>
-                <span className={styles.hintMouse}>
-                  Перетащите задачу, чтобы передать её другому
+                <span className={styles.hintMouse}>Карточки можно перетаскивать за шапку</span>
+                <span className={styles.hintTouch}>
+                  Удерживайте шапку карточки, чтобы перетащить
                 </span>
-                <span className={styles.hintTouch}>Удерживайте задачу, чтобы перетащить</span>
               </p>
             )}
           </div>

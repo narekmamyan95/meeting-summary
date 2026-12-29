@@ -1,6 +1,6 @@
 import type { Task } from '@meeting/shared';
 import type { ReactNode } from 'react';
-import { CalendarIcon, GripIcon } from '../../../components/ui/Icons';
+import { CalendarIcon } from '../../../components/ui/Icons';
 import styles from './TaskCard.module.css';
 
 interface Props {
@@ -9,15 +9,12 @@ interface Props {
   action?: ReactNode;
 }
 
-/** Содержимое строки задачи: одно и то же в карточке и в «призраке» при перетаскивании. */
+/** Строка задачи: точка, название, срок. */
 export function TaskRow({ task, action }: Props) {
   return (
-    <>
+    <li className={styles.item}>
       <span className={styles.marker} aria-hidden="true">
         <span className={styles.dot} />
-        <span className={styles.grip}>
-          <GripIcon />
-        </span>
       </span>
       <div className={styles.text}>
         <p className={styles.title}>{task.title}</p>
@@ -30,6 +27,6 @@ export function TaskRow({ task, action }: Props) {
         )}
       </div>
       {action}
-    </>
+    </li>
   );
 }

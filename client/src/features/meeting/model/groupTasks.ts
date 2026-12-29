@@ -7,10 +7,8 @@ export interface TaskGroup {
 }
 
 /**
- * Один проход по списку, O(n). Map сохраняет порядок появления людей,
- * общие задачи всегда идут последними.
- * order задаёт порядок карточек заранее и оставляет пустые: так при
- * перетаскивании карточка не исчезает и не прыгает.
+ * Один проход по списку, O(n). Карточки идут в порядке order,
+ * остальные — в порядке появления в списке. Пустых карточек нет.
  */
 export function groupByAssignee(
   tasks: readonly Task[],
@@ -24,18 +22,21 @@ export function groupByAssignee(
     else groups.set(task.assignee, [task]);
   }
 
-  const common = groups.get(null);
-  groups.delete(null);
-  const result: TaskGroup[] = [...groups].map(([assignee, list]) => ({ assignee, tasks: list }));
-  if (common) result.push({ assignee: null, tasks: common });
-
-  return result;
+  return [...groups]
+    .filter(([, list]) => list.length > 0)
+    .map(([assignee, list]) => ({ assignee, tasks: list }));
 }
-
-/** Задачи лежат блоками по людям, в порядке карточек: копия и PDF совпадают с экраном. */
-export const orderByGroup = (tasks: readonly Task[], order?: readonly (string | null)[]) =>
-  groupByAssignee(tasks, order).flatMap((group) => group.tasks);
 
 /** Порядок карточек на экране. */
 export const groupOrder = (tasks: readonly Task[]) =>
   groupByAssignee(tasks).map((group) => group.assignee);
+
+/** Первый показ: люди в порядке разговора, общие задачи в конце. */
+export const initialOrder = (tasks: readonly Task[]) => {
+  const order = groupOrder(tasks);
+  return order.includes(null) ? [...order.filter((a) => a !== null), null] : order;
+};
+
+/** Задачи лежат блоками в порядке карточек: копия и PDF совпадают с экраном. */
+export const orderByGroup = (tasks: readonly Task[], order: readonly (string | null)[]) =>
+  groupByAssignee(tasks, order).flatMap((group) => group.tasks);

@@ -162,11 +162,7 @@
   white-space: nowrap;
 }
 
-.edit {
-  margin-left: auto;
-}
-
-/* --- перетаскивание --- */
+/* --- перетаскивание карточек --- */
 
 .dot {
   display: block;
@@ -177,64 +173,50 @@
   opacity: 0.55;
 }
 
-.grip {
-  display: none;
-  color: var(--color-muted);
-}
-
-.draggable {
+/* за шапку можно взять карточку */
+.handleArea {
   cursor: grab;
   /* на iPhone долгое нажатие не выделяет текст и не открывает меню */
   -webkit-touch-callout: none;
   user-select: none;
 }
 
-/* на компьютере при наведении точка превращается в «ручку» */
-@media (hover: hover) {
-  .draggable:hover .dot {
-    display: none;
-  }
-
-  .draggable:hover .grip {
-    display: flex;
-  }
+.handle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-muted);
+  cursor: grab;
+  opacity: 0.6;
 }
 
-/* место, откуда взяли задачу */
-.dragging {
-  opacity: 0.35;
+.handle:hover,
+.handle:focus-visible {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  opacity: 1;
 }
 
-/* «призрак» задачи под курсором */
-.overlay {
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--color-surface);
-  box-shadow: 0 12px 32px rgba(10, 5, 39, 0.16);
+.handle:disabled {
+  visibility: hidden;
+}
+
+/* поднятая карточка: над остальными и с тенью */
+.lifted {
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 18px 44px rgba(10, 5, 39, 0.18);
   cursor: grabbing;
 }
 
-.overlay .dot {
-  display: none;
-}
-
-.overlay .grip {
-  display: flex;
-}
-
-/* карточка, куда сейчас упадёт задача */
-.dropTarget {
-  outline: 2px solid var(--color-primary-hover);
-  outline-offset: -2px;
-}
-
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 96px;
-  border: 1.5px dashed var(--color-input-border);
-  border-radius: 12px;
-  color: var(--color-muted);
-  font-size: 13px;
+.lifted .handleArea {
+  cursor: grabbing;
 }
