@@ -165,4 +165,50 @@ describe('createProvider', () => {
     vi.stubEnv('GEMINI_API_KEY', '');
     expect(() => createProvider(loadConfig({ LLM_PROVIDER: 'gemini' }))).toThrow('GEMINI_API_KEY');
   });
+
+  it('calls Anthropic with the default Haiku model and reads the answer', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'anthropic-key');
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            id: 'msg_1',
+            type: 'message',
+            role: 'assistant',
+            model: 'claude-haiku-5-5',
+            content: [{ type: 'text', text: JSON.stringify(modelAnswer) }],
+            stop_reason: 'end_turn',
+            stop_sequence: null,
+            usage: { input_tokens: 1, output_tokens: 1 },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const provider = createProvider(loadConfig({ LLM_PROVIDER: 'anthropic' }));
+    const result = await provider.summarize('текст', new AbortController().signal);
+
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const body = JSON.parse(String(init.body));
+    expect(result).toEqual(modelAnswer);
+    expect(url).toBe('https://api.anthropic.com/v1/messages');
+    expect(new Headers(init.headers).get('x-api-key')).toBe('anthropic-key');
+    expect(body.model).toBe('claude-haiku-5-5');
+    expect(JSON.stringify(body.messages)).toContain('<transcript>');
+  });
+
+  it('calls DeepSeek with the default flash model and reads the answer', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'deepseek-key');
+    const fetchMock = vi.fn(async () => chatCompletion(JSON.stringify(modelAnswer)));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const provider = createProvider(loadConfig({ LLM_PROVIDER: 'deepseek' }));
+    const result = await provider.summarize('текст', new AbortController().signal);
+
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(result).toEqual(modelAnswer);
+    expect(url).toBe('https://api.deepseek.com/chat/completions');
+    expect(JSON.parse(String(init.body)).model).toBe('deepseek-flash');
+  });
 });
