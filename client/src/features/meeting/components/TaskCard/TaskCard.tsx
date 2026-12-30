@@ -1,12 +1,13 @@
 import type { Task } from '@meeting/shared';
 import { useId, useRef, useState } from 'react';
-import { Avatar } from '@/components/ui/Avatar';
+import { AvatarGroup } from '@/components/ui/AvatarGroup';
 import { Card } from '@/components/ui/Card';
 import { IconButton } from '@/components/ui/IconButton';
 import { PencilIcon } from '@/components/ui/Icons';
 import { useOverflow } from '@/hooks/useOverflow';
 import { texts } from '@/texts';
 import { cx } from '@/utils/cx';
+import { assigneeNames } from '../../model/assigneeNames';
 import type { TaskGroup } from '../../model/groupTasks';
 import { TaskEditForm } from '../TaskEditForm';
 import { TaskListItem, TaskRow } from '../TaskRow';
@@ -76,7 +77,7 @@ export function TaskCard(props: Props) {
       style={drag.style}
     >
       <div className={cx(styles.person, !editing && styles.draggable)} {...drag.pointerListeners}>
-        {assignee && <Avatar name={assignee} colorIndex={colorIndex} />}
+        {assignee && <AvatarGroup names={assigneeNames(assignee)} colorIndex={colorIndex} />}
         <h3 className={styles.name} title={assignee ?? undefined}>
           {name}
         </h3>
