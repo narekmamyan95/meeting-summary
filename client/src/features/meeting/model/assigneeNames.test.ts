@@ -18,4 +18,14 @@ describe('assigneeNames', () => {
   it('drops empty parts and repeats', () => {
     expect(assigneeNames('Ани, , Ани')).toEqual(['Ани']);
   });
+
+  it('splits English names listed with "and"', () => {
+    expect(assigneeNames('Ann and David')).toEqual(['Ann', 'David']);
+    expect(assigneeNames('Ann, Lilit AND David')).toEqual(['Ann', 'Lilit', 'David']);
+  });
+
+  it('does not split names that contain the letters "and"', () => {
+    expect(assigneeNames('Andrew, Sandra')).toEqual(['Andrew', 'Sandra']);
+    expect(assigneeNames('Fernando')).toEqual(['Fernando']);
+  });
 });
