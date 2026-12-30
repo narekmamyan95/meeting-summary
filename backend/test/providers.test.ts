@@ -129,4 +129,37 @@ describe('createProvider', () => {
       'google/gemma-4-26b-a4b-it:free',
     ]);
   });
+
+  it('calls Gemini with the key from GEMINI_API_KEY and the default model', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                content: { role: 'model', parts: [{ text: JSON.stringify(modelAnswer) }] },
+                finishReason: 'STOP',
+              },
+            ],
+            usageMetadata: { promptTokenCount: 1, candidatesTokenCount: 1, totalTokenCount: 2 },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const provider = createProvider(loadConfig({ LLM_PROVIDER: 'gemini' }));
+    const result = await provider.summarize('текст', new AbortController().signal);
+
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(result).toEqual(modelAnswer);
+    expect(url).toContain('models/gemini-3.8-flash:generateContent');
+    expect(new Headers(init.headers).get('x-goog-api-key')).toBe('gemini-key');
+  });
+
+  it('needs GEMINI_API_KEY for Gemini', () => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    expect(() => createProvider(loadConfig({ LLM_PROVIDER: 'gemini' }))).toThrow('GEMINI_API_KEY');
+  });
 });

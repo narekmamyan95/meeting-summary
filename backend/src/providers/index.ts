@@ -1,5 +1,6 @@
 import { anthropic } from '@ai-sdk/anthropic';
 import { deepseek } from '@ai-sdk/deepseek';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { SharedV4ProviderOptions } from '@ai-sdk/provider';
 import type { LanguageModel } from 'ai';
@@ -18,6 +19,11 @@ interface ModelSource {
 }
 
 const MODELS: Record<RealProvider, ModelSource> = {
+  gemini: {
+    keyName: 'GEMINI_API_KEY',
+    defaultModel: 'gemini-3.8-flash',
+    create: (id) => createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY })(id),
+  },
   openai: {
     keyName: 'OPENAI_API_KEY',
     create: (id, config) =>

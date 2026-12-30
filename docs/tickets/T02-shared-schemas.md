@@ -4,9 +4,11 @@
 **Зависит от:** T01
 
 ## Что сделать
+
 - Zod: `SummaryRequest`, `SummaryResponse`, `Task { id, title, assignee | null, deadline | null }`
 - Коды ошибок и лимит длины текста
 
 ## Готово, когда
+
 - [x] Клиент и сервер берут типы только из `shared/`
 - [x] Текст из одних пробелов не проходит схему

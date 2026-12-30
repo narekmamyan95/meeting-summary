@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  LLM_PROVIDER: z.enum(['mock', 'openai', 'anthropic', 'deepseek']).default('mock'),
+  LLM_PROVIDER: z.enum(['mock', 'gemini', 'openai', 'anthropic', 'deepseek']).default('mock'),
   LLM_MODEL: z.string().optional(),
   OPENAI_BASE_URL: z.url().default('https://api.openai.com/v1'),
   OPENAI_STRUCTURED_OUTPUTS: z.stringbool().default(false),
