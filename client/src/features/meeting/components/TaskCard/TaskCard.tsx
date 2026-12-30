@@ -39,6 +39,8 @@ export function TaskCard(props: Props) {
   const { group, colorIndex, editingId, expanded, sorting, onToggle, onEdit, onSave } = props;
   const { assignee, tasks } = group;
   const name = cardName(assignee);
+  const names = assignee ? assigneeNames(assignee) : [];
+  const [namesOpen, setNamesOpen] = useState(false);
 
   const [picking, setPicking] = useState(false);
   const editing = picking || tasks.some((task) => task.id === editingId);
@@ -77,8 +79,17 @@ export function TaskCard(props: Props) {
       style={drag.style}
     >
       <div className={cx(styles.person, !editing && styles.draggable)} {...drag.pointerListeners}>
-        {assignee && <AvatarGroup names={assigneeNames(assignee)} colorIndex={colorIndex} />}
-        <h3 className={styles.name} title={assignee ?? undefined}>
+        {names.length === 1 && <AvatarGroup names={names} colorIndex={colorIndex} />}
+        {names.length > 1 && (
+          <AvatarGroup
+            names={names}
+            colorIndex={colorIndex}
+            expanded={namesOpen}
+            label={texts.card.allAssignees(names.join(', '))}
+            onClick={() => setNamesOpen(!namesOpen)}
+          />
+        )}
+        <h3 className={cx(styles.name, namesOpen && styles.nameOpen)} title={assignee ?? undefined}>
           {name}
         </h3>
         <span className={styles.count} aria-label={texts.card.taskCount(tasks.length)}>

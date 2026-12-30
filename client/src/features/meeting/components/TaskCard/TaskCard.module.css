@@ -13,6 +13,12 @@
   font-size: var(--text-md);
 }
 
+.nameOpen {
+  flex: 1;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .list {
   display: flex;
   flex-direction: column;

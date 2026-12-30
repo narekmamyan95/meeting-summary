@@ -32,6 +32,7 @@ export const ru = {
   card: {
     commonTasks: 'Без ответственного',
     taskCount: (count: number) => `задач: ${count}`,
+    allAssignees: (names: string) => `Все ответственные: ${names}`,
     deadline: 'Срок: ',
     edit: 'Изменить',
     done: 'Готово',
