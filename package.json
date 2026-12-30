@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"{shared,backend,client}/{src,test}/**/*.{ts,tsx,css}\"",
     "build": "npm run typecheck && npm run build -w client",
-    "start": "npm run start -w backend"
+    "start": "npm run start -w backend",
+    "build:vercel": "npm run build && node scripts/build-vercel.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

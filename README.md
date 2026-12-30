@@ -63,6 +63,19 @@ npm run dev                            # клиент http://localhost:5173, API
 - **mock:** метки в тексте `[error]`, `[no-tasks]` и `[few]` показывают ошибку, встречу без задач
   и короткий пример.
 
+## Деплой в Vercel
+
+Сборка для Vercel уже настроена (`vercel.json`, `scripts/build-vercel.mjs`): клиент раздаётся как статика,
+API работает как одна функция Vercel по адресу `/api/summary`.
+
+1. На vercel.com: **Add New → Project**, выберите этот репозиторий. Настройки сборки менять не нужно.
+2. В **Environment Variables** добавьте `LLM_PROVIDER` и ключ выбранного провайдера, например
+   `LLM_PROVIDER=gemini` и `GEMINI_API_KEY`. Остальные переменные необязательны (таблица выше).
+3. Нажмите **Deploy**. Каждый push в `main` обновляет сайт.
+
+Без `LLM_PROVIDER` приложение запустится в режиме `mock`. Открытый сайт расходует ваш ключ: лимит
+`RATE_LIMIT_PER_MINUTE` считается для каждого посетителя отдельно.
+
 ## Технические решения
 
 - **Монорепозиторий на npm workspaces:** `shared`, `backend`, `client`. В `shared` одна Zod-схема
