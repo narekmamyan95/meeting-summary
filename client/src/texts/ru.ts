@@ -30,7 +30,7 @@ export const ru = {
     noTasksHint: 'Резюме можно скопировать или скачать.',
   },
   card: {
-    commonTasks: 'Общие задачи',
+    commonTasks: 'Без ответственного',
     taskCount: (count: number) => `задач: ${count}`,
     deadline: 'Срок: ',
     edit: 'Изменить',
