@@ -7,7 +7,7 @@ import {
   wrapLanguageModel,
   type LanguageModel,
 } from 'ai';
-import { SYSTEM_PROMPT } from './prompt';
+import { SYSTEM_PROMPT, wrapTranscript } from './prompt';
 import type { LlmProvider } from './types';
 
 export const createAiSdkProvider = (
@@ -25,7 +25,7 @@ export const createAiSdkProvider = (
       const { output } = await generateText({
         model: jsonModel,
         instructions: SYSTEM_PROMPT,
-        prompt: text,
+        prompt: wrapTranscript(text),
         output: Output.object({ schema: modelOutputSchema }),
         maxRetries: 1,
         abortSignal: signal,
