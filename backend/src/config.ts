@@ -5,6 +5,15 @@ const envSchema = z.object({
   LLM_MODEL: z.string().optional(),
   OPENAI_BASE_URL: z.url().default('https://api.openai.com/v1'),
   OPENAI_STRUCTURED_OUTPUTS: z.stringbool().default(false),
+  LLM_FALLBACK_MODELS: z
+    .string()
+    .default('')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean),
+    ),
   OPENAI_REASONING_EFFORT: z
     .enum(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
     .optional()

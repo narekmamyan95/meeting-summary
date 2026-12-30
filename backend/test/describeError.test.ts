@@ -28,4 +28,24 @@ describe('describeError', () => {
   it('handles values that are not errors', () => {
     expect(describeError('boom')).toBe('unknown');
   });
+
+  it('names the upstream provider behind an OpenRouter error', () => {
+    const error = new APICallError({
+      message: 'Too Many Requests',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      requestBodyValues: {},
+      statusCode: 429,
+      responseBody: JSON.stringify({
+        error: {
+          message: 'Provider returned error',
+          metadata: { provider_name: 'Decart', raw: 'rate limited upstream' },
+        },
+      }),
+      isRetryable: true,
+    });
+
+    expect(describeError(error)).toBe(
+      'APICallError status=429: Provider returned error | provider=Decart | rate limited upstream',
+    );
+  });
 });

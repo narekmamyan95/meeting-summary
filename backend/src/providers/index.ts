@@ -14,7 +14,7 @@ interface ModelSource {
   keyName: string;
   defaultModel?: string;
   create: (id: string, config: Config) => LanguageModel;
-  options?: (config: Config) => SharedV4ProviderOptions | undefined;
+  options?: (config: Config, model: string) => SharedV4ProviderOptions | undefined;
 }
 
 const MODELS: Record<RealProvider, ModelSource> = {
@@ -27,9 +27,15 @@ const MODELS: Record<RealProvider, ModelSource> = {
         apiKey: process.env.OPENAI_API_KEY,
         supportsStructuredOutputs: config.OPENAI_STRUCTURED_OUTPUTS,
       }).chatModel(id),
-    // OpenRouter reads the effort from a nested reasoning object
-    options: ({ OPENAI_REASONING_EFFORT: effort }) =>
-      effort ? { openai: { reasoning: { effort } } } : undefined,
+    options: ({ LLM_FALLBACK_MODELS, OPENAI_REASONING_EFFORT }, model) => {
+      const body = {
+        // OpenRouter tries these models in order when one is rate limited or down
+        ...(LLM_FALLBACK_MODELS.length > 0 && { models: [model, ...LLM_FALLBACK_MODELS] }),
+        // OpenRouter reads the effort from a nested reasoning object
+        ...(OPENAI_REASONING_EFFORT && { reasoning: { effort: OPENAI_REASONING_EFFORT } }),
+      };
+      return Object.keys(body).length > 0 ? { openai: body } : undefined;
+    },
   },
   anthropic: {
     keyName: 'ANTHROPIC_API_KEY',
@@ -55,5 +61,5 @@ export const createProvider = (config: Config): LlmProvider => {
   if (!model) {
     throw new Error(`LLM_PROVIDER=${config.LLM_PROVIDER} needs LLM_MODEL in backend/.env`);
   }
-  return createAiSdkProvider(create(model, config), options?.(config));
+  return createAiSdkProvider(create(model, config), options?.(config, model));
 };

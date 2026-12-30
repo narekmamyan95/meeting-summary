@@ -113,4 +113,20 @@ describe('createProvider', () => {
 
     expect(JSON.parse(String(request()[1].body)).reasoning).toBeUndefined();
   });
+
+  it('lists fallback models so OpenRouter can switch when one is busy', async () => {
+    const request = stubModel();
+    const config = loadConfig({
+      LLM_PROVIDER: 'openai',
+      LLM_MODEL: 'z-ai/glm-5.3:free',
+      LLM_FALLBACK_MODELS: ' google/gemma-4-26b-a4b-it:free , ',
+    });
+
+    await createProvider(config).summarize('текст', new AbortController().signal);
+
+    expect(JSON.parse(String(request()[1].body)).models).toEqual([
+      'z-ai/glm-5.3:free',
+      'google/gemma-4-26b-a4b-it:free',
+    ]);
+  });
 });
