@@ -12,8 +12,9 @@ cp backend/.env.example backend/.env
 npm run dev
 ```
 
-Откройте http://localhost:5173. По умолчанию включён режим `mock`: ключ не нужен,
-сервер возвращает готовый пример из 18 задач разной длины.
+В `backend/.env` впишите ключ OpenRouter в `OPENAI_API_KEY` (как его получить — ниже)
+и откройте http://localhost:5173. Чтобы проверить интерфейс без ключа, поставьте
+`LLM_PROVIDER=mock`: сервер будет возвращать готовый пример из 18 задач разной длины.
 
 Для демонстрации в режиме `mock`:
 
@@ -36,14 +37,7 @@ npm run dev
 ### Бесплатно: DeepSeek через OpenRouter
 
 1. Зарегистрируйтесь на openrouter.ai и создайте ключ в разделе Keys.
-2. В `backend/.env`:
-
-   ```env
-   LLM_PROVIDER=openai
-   OPENAI_BASE_URL=https://openrouter.ai/api/v1
-   OPENAI_API_KEY=ваш-ключ-openrouter
-   LLM_MODEL=deepseek/deepseek-chat:free
-   ```
+2. Остальное в `backend/.env.example` уже настроено на OpenRouter: впишите ключ в `OPENAI_API_KEY`.
 
 У бесплатных моделей OpenRouter есть лимиты (20 запросов в минуту и 50 в день), а список
 бесплатных моделей меняется: если модель пропала, выберите другую модель DeepSeek с пометкой `:free`.
