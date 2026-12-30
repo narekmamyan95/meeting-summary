@@ -85,4 +85,32 @@ describe('createProvider', () => {
 
     expect(result).toEqual(modelAnswer);
   });
+
+  it('sends the reasoning effort in the shape OpenRouter expects', async () => {
+    const request = stubModel();
+    const config = loadConfig({
+      LLM_PROVIDER: 'openai',
+      LLM_MODEL: 'z-ai/glm-5.3:free',
+      OPENAI_REASONING_EFFORT: 'low',
+    });
+
+    await createProvider(config).summarize('текст', new AbortController().signal);
+
+    const body = JSON.parse(String(request()[1].body));
+    expect(body.reasoning).toEqual({ effort: 'low' });
+    expect(body.reasoning_effort).toBeUndefined();
+  });
+
+  it('sends no reasoning field when the effort is empty', async () => {
+    const request = stubModel();
+    const config = loadConfig({
+      LLM_PROVIDER: 'openai',
+      LLM_MODEL: 'm',
+      OPENAI_REASONING_EFFORT: '',
+    });
+
+    await createProvider(config).summarize('текст', new AbortController().signal);
+
+    expect(JSON.parse(String(request()[1].body)).reasoning).toBeUndefined();
+  });
 });

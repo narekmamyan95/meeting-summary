@@ -5,6 +5,10 @@ const envSchema = z.object({
   LLM_MODEL: z.string().optional(),
   OPENAI_BASE_URL: z.url().default('https://api.openai.com/v1'),
   OPENAI_STRUCTURED_OUTPUTS: z.stringbool().default(false),
+  OPENAI_REASONING_EFFORT: z
+    .enum(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
   PORT: z.coerce.number().int().positive().default(3001),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(10),

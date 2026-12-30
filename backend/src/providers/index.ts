@@ -1,6 +1,7 @@
 import { anthropic } from '@ai-sdk/anthropic';
 import { deepseek } from '@ai-sdk/deepseek';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import type { SharedV4ProviderOptions } from '@ai-sdk/provider';
 import type { LanguageModel } from 'ai';
 import type { Config } from '../config';
 import { createAiSdkProvider } from './aiSdk';
@@ -13,6 +14,7 @@ interface ModelSource {
   keyName: string;
   defaultModel?: string;
   create: (id: string, config: Config) => LanguageModel;
+  options?: (config: Config) => SharedV4ProviderOptions | undefined;
 }
 
 const MODELS: Record<RealProvider, ModelSource> = {
@@ -25,6 +27,9 @@ const MODELS: Record<RealProvider, ModelSource> = {
         apiKey: process.env.OPENAI_API_KEY,
         supportsStructuredOutputs: config.OPENAI_STRUCTURED_OUTPUTS,
       }).chatModel(id),
+    // OpenRouter reads the effort from a nested reasoning object
+    options: ({ OPENAI_REASONING_EFFORT: effort }) =>
+      effort ? { openai: { reasoning: { effort } } } : undefined,
   },
   anthropic: {
     keyName: 'ANTHROPIC_API_KEY',
@@ -41,7 +46,7 @@ const MODELS: Record<RealProvider, ModelSource> = {
 export const createProvider = (config: Config): LlmProvider => {
   if (config.LLM_PROVIDER === 'mock') return createMockProvider();
 
-  const { keyName, defaultModel, create } = MODELS[config.LLM_PROVIDER];
+  const { keyName, defaultModel, create, options } = MODELS[config.LLM_PROVIDER];
   if (!process.env[keyName]) {
     throw new Error(`LLM_PROVIDER=${config.LLM_PROVIDER} needs ${keyName} in backend/.env`);
   }
@@ -50,5 +55,5 @@ export const createProvider = (config: Config): LlmProvider => {
   if (!model) {
     throw new Error(`LLM_PROVIDER=${config.LLM_PROVIDER} needs LLM_MODEL in backend/.env`);
   }
-  return createAiSdkProvider(create(model, config));
+  return createAiSdkProvider(create(model, config), options?.(config));
 };

@@ -1,4 +1,5 @@
 import { modelOutputSchema } from '@meeting/shared';
+import type { SharedV4ProviderOptions } from '@ai-sdk/provider';
 import {
   extractJsonMiddleware,
   generateText,
@@ -9,7 +10,10 @@ import {
 import { SYSTEM_PROMPT } from './prompt';
 import type { LlmProvider } from './types';
 
-export const createAiSdkProvider = (model: LanguageModel): LlmProvider => {
+export const createAiSdkProvider = (
+  model: LanguageModel,
+  providerOptions?: SharedV4ProviderOptions,
+): LlmProvider => {
   // some models wrap JSON in markdown code fences; the middleware strips them
   const jsonModel =
     typeof model === 'string'
@@ -25,6 +29,7 @@ export const createAiSdkProvider = (model: LanguageModel): LlmProvider => {
         output: Output.object({ schema: modelOutputSchema }),
         maxRetries: 1,
         abortSignal: signal,
+        providerOptions,
       });
       return output;
     },
