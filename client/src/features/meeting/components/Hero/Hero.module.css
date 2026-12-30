@@ -26,14 +26,12 @@
 
 @media (max-width: 600px) {
   .hero {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
+    gap: 14px;
   }
 
   .icon {
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
   }
 
   .title {
