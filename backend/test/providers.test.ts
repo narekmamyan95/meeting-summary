@@ -20,9 +20,9 @@ const chatCompletion = (content: string) =>
     { status: 200, headers: { 'content-type': 'application/json' } },
   );
 
-const stubModel = () => {
+const stubModel = (content = JSON.stringify(modelAnswer)) => {
   vi.stubEnv('OPENAI_API_KEY', 'test-key');
-  const fetchMock = vi.fn(async () => chatCompletion(JSON.stringify(modelAnswer)));
+  const fetchMock = vi.fn(async () => chatCompletion(content));
   vi.stubGlobal('fetch', fetchMock);
   return () => fetchMock.mock.calls[0] as unknown as [string, RequestInit];
 };
@@ -75,5 +75,14 @@ describe('createProvider', () => {
 
     const [, init] = request();
     expect(JSON.parse(String(init.body)).response_format.type).toBe('json_schema');
+  });
+
+  it('reads JSON that the model wrapped in a markdown code fence', async () => {
+    stubModel('```json\n' + JSON.stringify(modelAnswer) + '\n```');
+    const config = loadConfig({ LLM_PROVIDER: 'openai', LLM_MODEL: 'm' });
+
+    const result = await createProvider(config).summarize('текст', new AbortController().signal);
+
+    expect(result).toEqual(modelAnswer);
   });
 });
