@@ -1,6 +1,6 @@
 import { anthropic } from '@ai-sdk/anthropic';
 import { deepseek } from '@ai-sdk/deepseek';
-import { google } from '@ai-sdk/google';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { LanguageModel } from 'ai';
 import type { Config } from '../config';
 import { createAiSdkProvider } from './aiSdk';
@@ -9,14 +9,22 @@ import type { LlmProvider } from './types';
 
 type RealProvider = Exclude<Config['LLM_PROVIDER'], 'mock'>;
 
-const MODELS: Record<
-  RealProvider,
-  { keyName: string; defaultModel: string; create: (id: string) => LanguageModel }
-> = {
-  gemini: {
-    keyName: 'GOOGLE_GENERATIVE_AI_API_KEY',
-    defaultModel: 'gemini-3.5-flash',
-    create: (id) => google(id),
+interface ModelSource {
+  keyName: string;
+  defaultModel?: string;
+  create: (id: string, config: Config) => LanguageModel;
+}
+
+const MODELS: Record<RealProvider, ModelSource> = {
+  openai: {
+    keyName: 'OPENAI_API_KEY',
+    create: (id, config) =>
+      createOpenAICompatible({
+        name: 'openai',
+        baseURL: config.OPENAI_BASE_URL,
+        apiKey: process.env.OPENAI_API_KEY,
+        supportsStructuredOutputs: config.OPENAI_STRUCTURED_OUTPUTS,
+      }).chatModel(id),
   },
   anthropic: {
     keyName: 'ANTHROPIC_API_KEY',
@@ -35,7 +43,12 @@ export const createProvider = (config: Config): LlmProvider => {
 
   const { keyName, defaultModel, create } = MODELS[config.LLM_PROVIDER];
   if (!process.env[keyName]) {
-    throw new Error(`Для LLM_PROVIDER=${config.LLM_PROVIDER} нужен ${keyName} в backend/.env`);
+    throw new Error(`LLM_PROVIDER=${config.LLM_PROVIDER} needs ${keyName} in backend/.env`);
   }
-  return createAiSdkProvider(create(config.LLM_MODEL || defaultModel));
+
+  const model = config.LLM_MODEL || defaultModel;
+  if (!model) {
+    throw new Error(`LLM_PROVIDER=${config.LLM_PROVIDER} needs LLM_MODEL in backend/.env`);
+  }
+  return createAiSdkProvider(create(model, config));
 };

@@ -1,0 +1,79 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { loadConfig } from '../src/config';
+import { createProvider } from '../src/providers';
+
+const modelAnswer = {
+  summary: 'Запуск переносим на 15 января.',
+  tasks: [{ title: 'Закончить вёрстку', assignee: 'Давид', deadline: 'до 8 января' }],
+};
+
+const chatCompletion = (content: string) =>
+  new Response(
+    JSON.stringify({
+      id: 'chatcmpl-1',
+      object: 'chat.completion',
+      created: 0,
+      model: 'test-model',
+      choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
+    }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  );
+
+const stubModel = () => {
+  vi.stubEnv('OPENAI_API_KEY', 'test-key');
+  const fetchMock = vi.fn(async () => chatCompletion(JSON.stringify(modelAnswer)));
+  vi.stubGlobal('fetch', fetchMock);
+  return () => fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+describe('createProvider', () => {
+  it('needs the key of the chosen provider', () => {
+    vi.stubEnv('OPENAI_API_KEY', '');
+    const config = loadConfig({ LLM_PROVIDER: 'openai', LLM_MODEL: 'x' });
+    expect(() => createProvider(config)).toThrow('OPENAI_API_KEY');
+  });
+
+  it('needs a model id for an OpenAI-compatible API', () => {
+    vi.stubEnv('OPENAI_API_KEY', 'test-key');
+    expect(() => createProvider(loadConfig({ LLM_PROVIDER: 'openai' }))).toThrow('LLM_MODEL');
+  });
+
+  it('calls the configured OpenAI-compatible API and reads the answer', async () => {
+    const request = stubModel();
+    const provider = createProvider(
+      loadConfig({
+        LLM_PROVIDER: 'openai',
+        LLM_MODEL: 'deepseek/deepseek-chat:free',
+        OPENAI_BASE_URL: 'https://openrouter.ai/api/v1',
+      }),
+    );
+
+    const result = await provider.summarize('Давид: сделаю вёрстку', new AbortController().signal);
+
+    const [url, init] = request();
+    expect(result).toEqual(modelAnswer);
+    expect(url).toBe('https://openrouter.ai/api/v1/chat/completions');
+    expect(new Headers(init.headers).get('authorization')).toBe('Bearer test-key');
+    expect(JSON.parse(String(init.body)).model).toBe('deepseek/deepseek-chat:free');
+  });
+
+  it('sends the JSON schema only when structured outputs are on', async () => {
+    const request = stubModel();
+    const config = loadConfig({
+      LLM_PROVIDER: 'openai',
+      LLM_MODEL: 'gpt-test',
+      OPENAI_STRUCTURED_OUTPUTS: 'true',
+    });
+
+    await createProvider(config).summarize('текст', new AbortController().signal);
+
+    const [, init] = request();
+    expect(JSON.parse(String(init.body)).response_format.type).toBe('json_schema');
+  });
+});

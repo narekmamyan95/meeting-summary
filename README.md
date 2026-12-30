@@ -23,8 +23,42 @@ npm run dev
 
 ## Настоящая модель
 
-В `backend/.env` задайте `LLM_PROVIDER` (`gemini`, `anthropic` или `deepseek`) и ключ,
-затем перезапустите сервер. Файл `.env` в git не попадает.
+Задание разрешает модели OpenAI, Anthropic или DeepSeek. Модель выбирается в `backend/.env`,
+после правки перезапустите сервер. Файл `.env` в git не попадает, ключ никому не пересылайте.
+
+| `LLM_PROVIDER`        | Что нужно                                   | Стоимость                     |
+| --------------------- | ------------------------------------------- | ----------------------------- |
+| `openai` + OpenRouter | ключ OpenRouter, бесплатная модель DeepSeek | бесплатно, 50 запросов в день |
+| `openai`              | ключ OpenAI                                 | платно                        |
+| `anthropic`           | ключ Anthropic                              | платно                        |
+| `deepseek`            | ключ DeepSeek                               | платно, очень дёшево          |
+
+### Бесплатно: DeepSeek через OpenRouter
+
+1. Зарегистрируйтесь на openrouter.ai и создайте ключ в разделе Keys.
+2. В `backend/.env`:
+
+   ```env
+   LLM_PROVIDER=openai
+   OPENAI_BASE_URL=https://openrouter.ai/api/v1
+   OPENAI_API_KEY=ваш-ключ-openrouter
+   LLM_MODEL=deepseek/deepseek-chat:free
+   ```
+
+У бесплатных моделей OpenRouter есть лимиты (20 запросов в минуту и 50 в день), а список
+бесплатных моделей меняется: если модель пропала, выберите другую модель DeepSeek с пометкой `:free`.
+
+### Официальный OpenAI
+
+```env
+LLM_PROVIDER=openai
+OPENAI_API_KEY=ваш-ключ-openai
+LLM_MODEL=id-модели-из-документации-openai
+OPENAI_STRUCTURED_OUTPUTS=true
+```
+
+`OPENAI_STRUCTURED_OUTPUTS=true` передаёт модели JSON-схему ответа. Для OpenRouter его лучше
+не включать: не все бесплатные модели это поддерживают. В обоих случаях сервер сам проверяет ответ по схеме.
 
 ## Команды
 
