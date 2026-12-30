@@ -23,6 +23,10 @@ const MODELS: Record<RealProvider, ModelSource> = {
     keyName: 'GEMINI_API_KEY',
     defaultModel: 'gemini-3.8-flash',
     create: (id) => createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY })(id),
+    // long thinking makes Gemini miss the request timeout on a long meeting
+    options: ({ GEMINI_THINKING_LEVEL }) => ({
+      google: { thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL } },
+    }),
   },
   openai: {
     keyName: 'OPENAI_API_KEY',

@@ -156,6 +156,9 @@ describe('createProvider', () => {
     expect(result).toEqual(modelAnswer);
     expect(url).toContain('models/gemini-3.8-flash:generateContent');
     expect(new Headers(init.headers).get('x-goog-api-key')).toBe('gemini-key');
+    expect(JSON.parse(String(init.body)).generationConfig.thinkingConfig).toEqual({
+      thinkingLevel: 'low',
+    });
   });
 
   it('needs GEMINI_API_KEY for Gemini', () => {

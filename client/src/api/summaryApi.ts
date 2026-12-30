@@ -6,7 +6,7 @@ import {
   type SummaryResponse,
 } from '@meeting/shared';
 
-const TIMEOUT_MS = 50_000;
+const TIMEOUT_MS = 70_000;
 
 export class ApiError extends Error {
   constructor(

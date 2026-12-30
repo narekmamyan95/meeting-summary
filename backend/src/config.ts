@@ -14,6 +14,7 @@ const envSchema = z.object({
         .map((id) => id.trim())
         .filter(Boolean),
     ),
+  GEMINI_THINKING_LEVEL: z.enum(['low', 'medium', 'high']).default('low'),
   OPENAI_REASONING_EFFORT: z
     .enum(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
     .optional()
@@ -21,7 +22,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3001),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(10),
-  LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(40_000),
+  LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
 });
 
 export type Config = z.infer<typeof envSchema>;
